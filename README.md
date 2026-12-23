@@ -11,7 +11,7 @@ Planned hosting: Cloudflare Pages project `ww2-winn` (https://ww2-winn.pages.dev
 |------|------|
 | `/` | Landing page: Letters, Manuscript, Those Who Served, link to the family site |
 | `letters/` | Letters by month, `people.html`, `those-who-served.html`, `post/` (post-war notes), `archive/` (plain texts), `images/` |
-| `manuscript/` | Chapters 1–20, `man-1.html`, `view.html`, `images/` incl. `images/scans-cleaned/` |
+| `manuscript/` | Chapters 1–20, `man-1.html`, `view.html`, `images/`, and the 13 `images/scans-cleaned/` scans the chapters use |
 | `corrections/` | "Submit a Correction" form and shared `config.js` |
 | `stories/` | "Add to the Story" form (linked from the letters pages) |
 | `photos/` | "Add a Photo" form (linked from the letters pages; uploads go to `letters/images/`) |
