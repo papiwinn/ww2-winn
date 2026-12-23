@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 18 — Guam North Field</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-17-spring-missions.html">← Chapter 17</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-19-wars-end.html">Chapter 19 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 18</div>
+      <h1>Guam North Field</h1>
+      <p class="date-range">Guam · June–July 1945</p>
+    </header>
+
+
+    <div class="narrative">
+      <p>June opened with clippings from home about Lt. Handwerker and the B-29 City of Memphis. Austin was glad they had the story — and careful about what it meant. Handwerker’s airplane was on the same field; the newspaper, he had already said in May, had leaned on a colonel from Memphis who had nothing to do with naming that ship. His own airplane remained City of Charlottesville. Osaka again on 1 June; Kobe with flak through the nose glass and a landing at Iwo; another Osaka run of more than twenty-three hours. By 10 June the letterhead itself could say Guam.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Marianas · 2 June 1945 · 15 missions</div>Dearest Mother And Sis,
+Received your letter today &amp; the clipping of Lt. Handwerker and the City of Memphis. Was glad you got it and sent it to me. […]
+Yesterday I was on the mission to Osaka. That's the second time that we have bombed that city. Once was on March 14 and it was my second mission. […]
+I wish I could send you a picture of our plane now. It has 20 bombing missions now. A bomb with the name of the target for each mission. Also 3 Jap flags for 3 enemy fighters destroyed. […]
+Love to all,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — City of Memphis and City of Charlottesville</span>
+      <p>Two named B-29s on the Guam field are easy to confuse in family memory. City of Memphis was Lt. Handwerker’s airplane; Austin’s May and June letters correct newspaper accounts that mixed a Memphis colonel into that story. City of Charlottesville (Virginia) was the ship Austin flew with Cook’s crew for most of his early missions — later he would note twenty-two of his sorties in that one airplane, unusual longevity for a combat Superfortress. When he received a crew of his own in July, they named a newer airplane City of Annapolis after the bombardier’s hometown, Memphis having “already been taken.”</p>
+    </blockquote>
+
+    <figure class="plane-photo">
+      <img src="images/19450616.jpg" alt="Aerial view of North Field, Guam, with B-29s, 1945" />
+      <figcaption>
+        Period photograph: North Field, Guam, with B-29s on the hardstands (U.S. Navy photo, 1945). The 19th Bomb Group flew from this field; the image shows neighboring 29th Bomb Group aircraft as well.
+        Source: U.S. Navy photo 80-G-331916 (public domain).
+      </figcaption>
+    </figure>
+    <figure class="plane-photo">
+      <img src="https://cdn.jsdelivr.net/gh/papiwinn/ww2-winn@main/manuscript/images/scans-cleaned/B29_on_Field.jpg" alt="A line of B-29s on a coral field" />
+      <figcaption>
+        Family scan (cleaned): a line of B-29s on a coral field. This chapter is North Field, Guam; the period photograph above shows that field’s hardstands from the air.
+      </figcaption>
+    </figure>
+
+
+    <div class="narrative">
+      <p>Censorship of the place-name Guam lifted in June. Austin swam, sat proficiency exams, stood censorship and guard details, and on 15 June — anniversary of the first B-29 strike on Japan — flew Osaka again after General Arnold spoke on the field. By early July City of Charlottesville led the squadron in missions flown; Austin had put twenty-two of his own into that airplane before Cook, now operations officer, gave him a new crew and the best new airplane on the field.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 16 June 1945 · 19 missions</div>Dear Mother &amp; Sis,
+How's everything? Well Yesterday I went back to OSAKA. June 15th was the anniversary of the 1st B-29 Bombing of Japan. I suppose you heard General Arnold's announcement from Guam on the raid. The General was on the field here the day before the raid and gave a little talk to all the Pilots.
+[…]
+Love
+Austin</blockquote>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 8 July 1945 · 23 missions</div>Hello Mother &amp; Sis,
+[…]
+Here's a bit of news, Capt. Handwercker. He came in this morning. He's' been training in the states at a Head Crew school. He will be leading some of our formation flights now. That's what Cook and I used to do when we were together.
+You know Cook is our Operations officer and he gave me the new plane. I asked him for it. Its the best and newes plane on the field. We named it City of Annapolis. After Annapolis Maryland. My bombardier lives there. It seems like nobody on our crew lived in any big cities except him. If Memphis hadn't already been taken I'd have used that. But thought as well let someone in our crew get some benefit from naming it.
+[…]
+Love,
+Austin</blockquote>
+
+    <figure class="plane-photo">
+      <img src="https://cdn.jsdelivr.net/gh/papiwinn/ww2-winn@main/manuscript/images/scans-cleaned/Dad-and-Crew.jpg" alt="Crew in front of a bomber; red ink labels the standing man on the far right Austin Winn" />
+      <figcaption>
+        Family scan (cleaned): the crew in front of a bomber. Red ink on the print labels the standing man on the far right “Austin Winn” — Austin Hunley Winn. Austin wrote that once “City of Annapolis” was painted on the new airplane, the crew would have a picture made by the plane. The other names on the print are in the note below.
+      </figcaption>
+    </figure>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — City of Annapolis crew photograph</span>
+      <p>Austin’s July 1945 letters confirm the airplane name. Cook, then operations officer, gave him “the best and newest plane on the field.” The crew named it <strong>City of Annapolis</strong> after Annapolis, Maryland — the bombardier’s hometown — because Memphis was already taken. Austin also told home that as soon as the name was painted on, they would get a crew picture by the plane. The signed print above matches that plan: a wartime crew posed on a bomber fuselage, with names written in red ink.</p>
+      <p><strong>Signatures as read left to right</strong> (standing, on the fuselage): H. Feigel; C.A. Ricker; Leo Cotter (cursive uncertain); W.E. Frost; Alexander Alepine (Alepines / Alepini uncertain); Austin Win (almost certainly Austin Winn). Kneeling (on the pavement): Paul Butler; J. DeGange; Warren Jones; Tommy Daniels; Kent Smith C.P. (likely co-pilot).</p>
+      <p><strong>July 1945 letter roster</strong> (officers, then enlisted): K.G. Smith, Alexander Alexion, Johnny Doganges, P.F. Butler; G.J. Fiegel, W.F. Jones, T.N. Daniels, Ira Cutrell, W.E. Cutrer, C.A. Rowe. Several signature spellings line up with that list (Feigel / Fiegel, Alepine / Alexion, DeGange / Doganges, Butler, Jones, Daniels, Kent Smith). Others — Ricker, Cotter, Frost versus Cutrell, Cutrer, Rowe — remain uncertain from the handwriting and are not forced to match. The photograph does not itself print the airplane’s name; the City of Annapolis identification rests on Austin’s letters and family reading of the print.</p>
+    </blockquote>
+
+    <figure class="plane-photo">
+      <img src="https://cdn.jsdelivr.net/gh/papiwinn/ww2-winn@main/manuscript/images/scans-cleaned/Dad_KentSmith.jpg" alt="Two men in khaki by a hut; Austin Hunley Winn is the man on the left and Kent Smith is the man on the right" />
+      <figcaption>
+        Family scan (cleaned): two men in khaki by a hut. Austin Hunley Winn is the man on the left. Kent Smith is the man on the right — the name in the filename, and the Kent Smith named with this Guam crew (K.G. Smith on the July 1945 letter roster).
+      </figcaption>
+    </figure>
+    <figure class="plane-photo">
+      <img src="https://cdn.jsdelivr.net/gh/papiwinn/ww2-winn@main/manuscript/images/scans-cleaned/B29_Squadron_UpClose.jpg" alt="Close B-29 formation with one nose filling the foreground" />
+      <figcaption>
+        Family scan (cleaned): a close formation, one B-29’s nose filling the foreground. In the 8 July 1945 letter Austin wrote that Capt. Handwerker would lead some of their formation flights — “what Cook and I used to do.”
+      </figcaption>
+    </figure>
+
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — North Field, Guam, summer 1945</span>
+      <p>North Field (later Andersen Air Force Base) on Guam hosted several Very Heavy bomb groups of the 314th Bomb Wing, including the 19th. By mid-1945 missions of fourteen to sixteen hours were routine; damaged airplanes still diverted to Iwo. Gen. Henry H. “Hap” Arnold, commanding general of the Army Air Forces, visited the Marianas that June. Mission totals toward thirty-five — the local tour length Austin expected — fill the letter headings through July.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>On 21 July a parade presented awards. Austin received the Air Medal and an oak-leaf cluster; another Tennessean stood with him for photographs. He mailed the medal home with shell jewelry. By month’s end he had a second oak-leaf cluster, twenty-eight missions, and was checking out his co-pilot from the left seat so the crew could continue when he finished.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 21 July 1945</div>Dear Mother &amp; Sis,
+A few lines before bedtime. Today we had a parade &amp; ceremony. "Presentation of Awards" I received my Air Medal &amp; an Oak Leaf Cluster to the Air medal. They took pictures of us. One other fellow from Tennessee received the Air Medal today also. […]
+Love to all,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — Air Medal</span>
+      <p>The Air Medal recognized meritorious achievement in flight. Oak-leaf clusters denoted additional awards of the same medal rather than issuing the medal again. Austin had explained the cluster system to Cherry in June; the July ceremony made it metal he could wrap and send home.</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-17-spring-missions.html">← Chapter 17</a>
+      <a href="chapter-19-wars-end.html">Chapter 19 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 18 · June–July 1945 · Guam operations, named airplanes (City of Annapolis crew photo), Air Medal. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes.
+    </footer>
+  </article>
+</body>
+</html>

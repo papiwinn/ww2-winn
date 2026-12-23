@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enter Corrections – Will Winn</title>
+    <script src="config.js"></script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        font-family: system-ui, -apple-system, sans-serif;
+        color: white;
+        padding: 40px 20px;
+      }
+      .container {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 8px;
+        font-weight: 700;
+      }
+      .subtitle {
+        color: #e94560;
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+      }
+      a.back {
+        display: inline-block;
+        margin-bottom: 28px;
+        color: #e94560;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      a.back:hover { text-decoration: underline; }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 22px 20px 20px;
+      }
+      label {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .hint {
+        font-size: 0.82rem;
+        opacity: 0.7;
+        margin: -2px 0 8px;
+        font-weight: 400;
+      }
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(0, 0, 0, 0.25);
+        color: white;
+        font: inherit;
+        margin-bottom: 16px;
+      }
+      textarea { min-height: 110px; resize: vertical; }
+      input:focus, textarea:focus {
+        outline: none;
+        border-color: #e94560;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        background: #e94560;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover { background: #ff6b6b; }
+      .btn.secondary {
+        background: transparent;
+        border: 2px solid #e94560;
+        margin-left: 10px;
+      }
+      .btn.secondary:hover { background: rgba(233, 69, 96, 0.15); }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .welcome {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 12px 14px;
+        background: rgba(233, 69, 96, 0.12);
+        border: 1px solid rgba(233, 69, 96, 0.45);
+        border-radius: 8px;
+        font-size: 0.95rem;
+      }
+      .msg {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        display: none;
+      }
+      .msg.error {
+        display: block;
+        background: rgba(233, 69, 96, 0.2);
+        border: 1px solid #e94560;
+      }
+      .msg.ok {
+        display: block;
+        background: rgba(74, 222, 128, 0.12);
+        border: 1px solid #4ade80;
+      }
+      .hidden { display: none !important; }
+      .nav-links {
+        margin-top: 28px;
+        font-size: 0.95rem;
+      }
+      .nav-links a { color: #e94560; }
+      #thanks-panel p {
+        font-size: 1.15rem;
+        line-height: 1.55;
+        margin: 0 0 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a class="back" href="../">← Home</a>
+      <h1>Enter Corrections</h1>
+      <div class="subtitle">Help us fix mistakes in the letters and manuscript</div>
+
+      <div id="auth-panel" class="card">
+        <p style="margin-top:0;opacity:.85">Sign in once so we know who sent the note. We’ll remember you on this browser.</p>
+        <form id="auth-form" autocomplete="on">
+          <label for="auth-name">Name</label>
+          <input id="auth-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" required maxlength="200" autocomplete="email" />
+          <button class="btn" type="submit">Continue</button>
+          <div id="auth-error" class="msg"></div>
+        </form>
+      </div>
+
+      <div id="form-panel" class="hidden">
+        <div class="welcome">
+          <span>Signed in as <strong id="who"></strong></span>
+          <button type="button" class="btn secondary" id="sign-out" style="margin:0;padding:8px 14px;font-size:.9rem">Sign out</button>
+        </div>
+        <div class="card">
+          <form id="correction-form">
+            <label for="mistake">Describe Mistake</label>
+            <p class="hint">What looks wrong?</p>
+            <textarea id="mistake" name="mistake" required maxlength="8000"></textarea>
+
+            <label for="where">Where it is</label>
+            <p class="hint">Page, chapter, letter date, or quote so we can find it</p>
+            <textarea id="where" name="where" required maxlength="4000"></textarea>
+
+            <label for="corrections">Corrections</label>
+            <p class="hint">What should it say instead?</p>
+            <textarea id="corrections" name="corrections" required maxlength="8000"></textarea>
+
+            <button class="btn" type="submit" id="submit-btn">Submit</button>
+            <div id="form-error" class="msg"></div>
+          </form>
+        </div>
+      </div>
+
+      <div id="thanks-panel" class="card hidden">
+        <p>We will review your information and let you know when corrections are made.  Thank you.</p>
+        <a class="btn" href="./">Send another</a>
+        <a class="btn secondary" href="../letters/">Letters</a>
+        <a class="btn secondary" href="../manuscript/">Manuscript</a>
+      </div>
+
+      <div class="nav-links">
+        <a href="../letters/">Letters</a> ·
+        <a href="../manuscript/">Manuscript</a> ·
+        <a href="../">Home</a>
+      </div>
+    </div>
+
+    <script>
+(function () {
+  var COOKIE_DAYS = 180;
+  var STORAGE_KEY = "willwinn_reviewer";
+  var cfg = window.CORRECTIONS_CONFIG || { formEndpoint: "", web3formsKey: "", ownerEmail: "" };
+  var mem = null; // in-memory session (primary for this page load)
+
+  function cookiePaths() {
+    // Try site root and every parent of the current path (covers /willwinn/ and custom domains)
+    var paths = ["/"];
+    var parts = location.pathname.replace(/\/+$/, "").split("/");
+    var acc = "";
+    for (var i = 1; i < parts.length; i++) {
+      acc += "/" + parts[i];
+      if (paths.indexOf(acc + "/") === -1) paths.push(acc + "/");
+      if (paths.indexOf(acc) === -1) paths.push(acc);
+    }
+    // Prefer project base when present
+    if (location.pathname.indexOf("/willwinn") === 0 && paths.indexOf("/willwinn/") === -1) {
+      paths.unshift("/willwinn/");
+    }
+    return paths;
+  }
+
+  function setCookie(name, value, days) {
+    var max = days ? "; Max-Age=" + (days * 86400) : "";
+    var paths = cookiePaths();
+    for (var i = 0; i < paths.length; i++) {
+      document.cookie = name + "=" + encodeURIComponent(value) + max + "; Path=" + paths[i] + "; SameSite=Lax";
+    }
+  }
+  function getCookie(name) {
+    var parts = document.cookie.split("; ");
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.indexOf(name + "=") === 0) return decodeURIComponent(p.slice(name.length + 1));
+    }
+    return "";
+  }
+  function clearCookie(name) {
+    var paths = cookiePaths();
+    for (var i = 0; i < paths.length; i++) {
+      document.cookie = name + "=; Max-Age=0; Path=" + paths[i] + "; SameSite=Lax";
+    }
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      var v = c === "x" ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function readStorage() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && o.uid && o.name && o.email) return o;
+    } catch (e) {}
+    return null;
+  }
+  function writeStorage(s) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function clearStorage() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function session() {
+    if (mem && mem.uid && mem.name && mem.email) return mem;
+    var ls = readStorage();
+    if (ls) { mem = ls; return mem; }
+    var c = {
+      uid: getCookie("ww_uid"),
+      name: getCookie("ww_name"),
+      email: getCookie("ww_email")
+    };
+    if (c.uid && c.name && c.email) {
+      mem = c;
+      writeStorage(c); // upgrade cookies → localStorage when possible
+      return mem;
+    }
+    return { uid: "", name: "", email: "" };
+  }
+  function signedIn() {
+    var s = session();
+    return !!(s.uid && s.name && s.email);
+  }
+  function persist(s) {
+    mem = s;
+    var lsOk = writeStorage(s);
+    try {
+      setCookie("ww_uid", s.uid, COOKIE_DAYS);
+      setCookie("ww_name", s.name, COOKIE_DAYS);
+      setCookie("ww_email", s.email, COOKIE_DAYS);
+    } catch (e) {}
+    // Success if memory is set; localStorage preferred for return visits
+    return { ok: true, durable: lsOk || !!(getCookie("ww_uid") && getCookie("ww_name") && getCookie("ww_email")) };
+  }
+  function clearSession() {
+    mem = null;
+    clearStorage();
+    clearCookie("ww_uid");
+    clearCookie("ww_name");
+    clearCookie("ww_email");
+  }
+
+  function show(el) { el.classList.remove("hidden"); }
+  function hide(el) { el.classList.add("hidden"); }
+
+  var authPanel = document.getElementById("auth-panel");
+  var formPanel = document.getElementById("form-panel");
+  var thanksPanel = document.getElementById("thanks-panel");
+
+  function paint() {
+    hide(thanksPanel);
+    if (signedIn()) {
+      hide(authPanel);
+      show(formPanel);
+      var s = session();
+      document.getElementById("who").textContent = s.name + " · " + s.email;
+    } else {
+      hide(formPanel);
+      show(authPanel);
+    }
+  }
+
+  document.getElementById("auth-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("auth-name").value.trim();
+    var email = document.getElementById("auth-email").value.trim();
+    var err = document.getElementById("auth-error");
+    err.className = "msg";
+    err.textContent = "";
+    if (!name || !email || email.indexOf("@") < 1) {
+      err.className = "msg error";
+      err.textContent = "Please enter your name and a valid email.";
+      return;
+    }
+    var prev = session();
+    var uid = (prev && prev.uid) || uuid();
+    var result = persist({ uid: uid, name: name, email: email });
+    // Always advance on valid input — memory holds the session for this visit
+    paint();
+    if (!result.durable) {
+      err.className = "msg error";
+      // Still on form panel; show note under form welcome area via auth error only if auth still visible
+      var note = document.getElementById("form-error");
+      if (note) {
+        note.className = "msg error";
+        note.textContent = "Signed in for this visit, but this browser blocked saving your name/email for next time.";
+      }
+    }
+  });
+
+  document.getElementById("sign-out").addEventListener("click", function () {
+    clearSession();
+    document.getElementById("correction-form").reset();
+    var note = document.getElementById("form-error");
+    if (note) { note.className = "msg"; note.textContent = ""; }
+    paint();
+  });
+
+  function configuredEndpoint() {
+    if (cfg.formEndpoint && String(cfg.formEndpoint).trim()) {
+      return { type: "endpoint", url: String(cfg.formEndpoint).trim() };
+    }
+    if (cfg.web3formsKey && String(cfg.web3formsKey).trim()) {
+      return { type: "web3forms", key: String(cfg.web3formsKey).trim() };
+    }
+    if (cfg.ownerEmail && String(cfg.ownerEmail).trim()) {
+      var em = String(cfg.ownerEmail).trim();
+      return { type: "formsubmit", url: "https://formsubmit.co/ajax/" + encodeURIComponent(em) };
+    }
+    return null;
+  }
+
+  function showThanks() {
+    hide(authPanel);
+    hide(formPanel);
+    show(thanksPanel);
+  }
+
+  function appendOutbox(payload) {
+    try {
+      var key = "willwinn_corrections_outbox";
+      var list = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(list)) list = [];
+      list.push(payload);
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  document.getElementById("correction-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!signedIn()) {
+      paint();
+      return;
+    }
+    var s = session();
+    var mistake = document.getElementById("mistake").value.trim();
+    var where = document.getElementById("where").value.trim();
+    var corrections = document.getElementById("corrections").value.trim();
+    var err = document.getElementById("form-error");
+    err.className = "msg";
+    err.textContent = "";
+    if (!mistake || !where || !corrections) {
+      err.className = "msg error";
+      err.textContent = "Please fill in all three fields.";
+      return;
+    }
+
+    var dest = configuredEndpoint();
+    if (!dest) {
+      err.className = "msg error";
+      err.textContent = "Corrections inbox is not connected yet. The site owner needs to set formEndpoint (or web3formsKey / ownerEmail) in corrections/config.js — see corrections/README.md.";
+      return;
+    }
+
+    var payload = {
+      uid: uuid(),
+      submitted_at: new Date().toISOString(),
+      user_id: s.uid,
+      name: s.name,
+      email: s.email,
+      mistake: mistake,
+      where: where,
+      corrections: corrections
+    };
+
+    var btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+
+    function fail(msg) {
+      btn.disabled = false;
+      err.className = "msg error";
+      err.textContent = msg;
+    }
+
+    var body;
+    var url;
+    var headers = { Accept: "application/json" };
+
+    if (dest.type === "web3forms") {
+      url = "https://api.web3forms.com/submit";
+      body = JSON.stringify({
+        access_key: dest.key,
+        subject: "[willwinn correction] " + where.slice(0, 72),
+        from_name: payload.name,
+        email: payload.email,
+        uid: payload.uid,
+        submitted_at: payload.submitted_at,
+        user_id: payload.user_id,
+        mistake: payload.mistake,
+        where: payload.where,
+        corrections: payload.corrections
+      });
+      headers["Content-Type"] = "application/json";
+    } else if (dest.type === "formsubmit") {
+      url = dest.url;
+      body = JSON.stringify({
+        _subject: "[willwinn correction] " + where.slice(0, 72),
+        name: payload.name,
+        email: payload.email,
+        uid: payload.uid,
+        submitted_at: payload.submitted_at,
+        user_id: payload.user_id,
+        mistake: payload.mistake,
+        where: payload.where,
+        corrections: payload.corrections
+      });
+      headers["Content-Type"] = "application/json";
+    } else {
+      // Formspree / Getform / custom proxy — JSON
+      url = dest.url;
+      body = JSON.stringify(payload);
+      headers["Content-Type"] = "application/json";
+    }
+
+    fetch(url, { method: "POST", headers: headers, body: body })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        // Some endpoints return 200 with ok:false
+        var ct = res.headers.get("content-type") || "";
+        if (ct.indexOf("application/json") >= 0) {
+          return res.json().then(function (j) {
+            if (j && (j.ok === false || j.success === false)) {
+              throw new Error(j.message || j.error || "Submit rejected");
+            }
+            return j;
+          });
+        }
+        return null;
+      })
+      .then(function () {
+        appendOutbox(payload);
+        showThanks();
+      })
+      .catch(function (ex) {
+        fail("Could not send your correction (" + (ex && ex.message ? ex.message : "network") + "). Please try again in a moment.");
+      });
+  });
+
+  paint();
+})();
+
+    </script>
+  </body>
+</html>

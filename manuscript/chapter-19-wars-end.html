@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 19 — War's End</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-18-guam-north-field.html">← Chapter 18</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-20-homeward.html">Chapter 20 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 19</div>
+      <h1>War's End</h1>
+      <p class="date-range">Guam · August–September 1945</p>
+    </header>
+
+
+    <div class="narrative">
+      <p>August began with parties at the officers’ club, details, and practice flights with new crews. On the 6th he logged his thirtieth mission. Three days later the radio carried news of the atomic bomb; Russia had declared war on Japan; he had been “over here also last nite.” By the 13th the field was standing by to see if the war was over. Their last mission, he wrote, had been Friday the 11th.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 9 August 1945 · 31 missions</div>Dear folks,
+What's everyone? Suppose you're all excited about the new Atomic Bomb! We were over here also last nite. And Russia has declared war on the Japs also.
+Looks like the presence of this new bomb there no effect on our missions tho. […]
+This should shorten The war lots.
+[…]
+Pardon the scribbling, Guess we're just kinda mad because they don't go ahead &amp; use more Atomic Bombs instead of sending us out again.
+Love to All
+Austin</blockquote>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 13 August 1945 · 32 missions</div>Dear Mother &amp; Sis,
+How's everything today? Over here we're just standing by to see if the War is over.
+We went on our last mission Friday the 11th. If it's still on tomorrow we'll start bombing again I suppose.
+Everyone over here is sure hoping its over.
+[…]
+Love to all,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — August 1945</span>
+      <p>An atomic bomb was dropped on Hiroshima on 6 August 1945 and another on Nagasaki on 9 August. The Soviet Union declared war on Japan on 8–9 August and invaded Manchuria. Austin’s letters register those headlines as he heard them on Guam — without technical detail he did not have. XXI Bomber Command missions continued until Japan’s acceptance of surrender terms.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>On 15 August the letter needed only two words at the top of the thought: War’s over. Happiness on Guam matched what he imagined at home; how soon anyone would leave was still unknown. Mail caught up — ten letters in a morning — and the necklace and Air Medal he had mailed were acknowledged from Cherry. Shows, swimming, rain, and waiting filled the rest of August while the surrender documents were prepared.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 15 August 1945</div>Dear Mother and Sis,
+War's over! And what a happy bunch of people over here on Guam. I suppose the people in the states are just as happy.
+Don't know exactly what the deal will do for coming home but whatever it is I'll probably be among the 1st bunch to get back from Guam. I got 32 missions in and I think the ones over 30 missions will get back first. However transportation will be another thing. And we might come back by boat. Which would take a month I suppose.
+Our planes were out bombing again last nite. We were scheduled also but were taken off at the last minute.
+[…]
+Love to all,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — surrender</span>
+      <p>Emperor Hirohito’s recorded surrender broadcast reached the Japanese public on 15 August 1945 (14 August in the United States). The formal surrender was signed aboard USS <em>Missouri</em> in Tokyo Bay on 2 September. Between those dates, Marianas crews lived in a limbo of canceled combat, rumors, and slow shipping and flying schedules home.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>September was rain, mud “as the Miss. bottom gumbo,” restlessness, and flying-safety lectures. Capt. Handwerker left for home early in the month. On the 8th Austin wrote of a huge baseball crowd on Guam—major-league players in Army uniforms packing the field. He also tried to work the complicated process of getting back to the States, mailed small things ahead, and chased rumors of morning processing. On the 27th he was on ATC orders — almost sure to leave by plane. On the 30th he was back in the United States.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 8 September 1945</div>Dear Mother and Sister,
+Today I was lucky to get two letters from you. Also got a couple others. One from Jack.
+Things are about the same around here. Except it didn't rain much today. Only a shower late in the afternoon. We had a big Base Ball. Game here today! The players are all Major League Ball players that have been drafted into the Army. That's all they do now is play ball, I guess. They are all the way from Pvts. to one Major. There will be another game tomorrow. I never did see such a crowd as attended the game today. The whole field was surrounded with spectators - All the way around.
+We had a little bad news today. They had intended sending all crews with 31 missions or over home in a few days but it all fell thru today. Due to be tie-up in transportation facilities on Saipan. […]
+Love,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — major-league baseball on Guam</span>
+      <p>In August and September 1945 the Army Air Forces staged exhibition games in the Marianas with clubs drawn from B-29 bombardment wings and stocked with professional players then in uniform. A surviving program for a Guam game on 7 September 1945 lists the 58th Bomb Wing “Wingmen” against the 313th Bomb Wing “Flyers” (final score 13–10). Austin’s letter of the 8th describes a packed field that day and another game set for the next—fitting that late-summer series rather than a single isolated contest.</p>
+      <p>Among the major leaguers named on that Guam program were Joe “Flash” Gordon (Yankees), Enos “Country” Slaughter and Howie Pollet (Cardinals), Birdie Tebbetts and Major Billy Hitchcock (Tigers)—the Major matches Austin’s note that ranks ran from private to one major—Tex Hughson (Red Sox), Sid Hudson (Senators), Johnny Sturm (Yankees), and Brooklyn Dodgers Lew Riggs, Stan Rojek, and Chet Kehn, together with other big-league and high-minor names. These were service exhibitions for the troops, not official Major League Baseball games (the 1945 MLB All-Star Game in the States had already been canceled for wartime travel restrictions).</p>
+    </blockquote>
+
+    <blockquote class="letter"><div class="letter-meta">Guam · 27 September 1945</div>DEAR FOLKS,
+CAN YOU IMAGINE THEM STILL KEEPING ME HERE ON GUAM ALL THIS LONG? I HAVE BEEN PUT ON ATC ORDERS THO SO THAT MEANS THAT I AM ALMOST SURE TO LEAVE HERE BY PLANE. THE SOONER THE BETTER. […]
+YOU SAID YOU HADN'T HEARD WHERE HANDWERKER HAD GOTTEN HOME YET.
+WELL HE ISN'T. WE HEARD TODAY THAT HE IS STILL ON SAIPAN WAITING FOR A BOAT. SO MABY I'LL GET HOME FIRST AFTER ALL. […]
+I'LL CALL YOU WHEN I GET TO SAN FRANCISCO.
+LOVE TO ALL,
+AUSTIN</blockquote>
+
+    <blockquote class="letter"><div class="letter-meta">United States · 30 September 1945</div>Dear Folks,
+I'm back in the good ole U.S.A. Came by plane from Guam. Sent you a telegram this morning instead of telephoning as it takes so long to make connections by phone.
+Well here's the dope. I reported to the Port of Embarkation (sp ?) at Hamilton Field, Calif. They will have our orders ready Oct. 4th sending me to some Redistribution Center in Western Ark. I don't remember the name even.
+So they said we didn't have anything to do until the 4th so we came into San Francisco for the Nite. I'll  get a leave from this camp in ARK So I'll probably be around 10 days before I get home.
+[…]
+Love, Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — ATC and the flight home</span>
+      <p><strong>ATC</strong> was the Air Transport Command, which moved passengers and cargo worldwide. Combat crews going home by air often traveled on ATC orders rather than waiting for a ship. Austin’s September letters show the wait first — rain, rumors, Handwerker leaving ahead of him — then the sudden shift to stateside paper once the airplane landed in the United States.</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-18-guam-north-field.html">← Chapter 18</a>
+      <a href="chapter-20-homeward.html">Chapter 20 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 19 · August–September 1945 · war’s end and the wait to leave Guam. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes.
+    </footer>
+  </article>
+</body>
+</html>

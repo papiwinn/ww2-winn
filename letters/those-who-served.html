@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Those Who Served with Dad</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        font-family: system-ui, -apple-system, sans-serif;
+        color: white;
+        padding: 40px 20px;
+      }
+      .container { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 2.4rem; margin-bottom: 8px; font-weight: 700; }
+      .subtitle { color: #e94560; font-size: 1.15rem; margin-bottom: 20px; }
+      .intro {
+        color: rgba(255,255,255,0.85);
+        line-height: 1.55;
+        margin-bottom: 28px;
+        font-size: 0.98rem;
+      }
+      .backs { margin-bottom: 24px; }
+      a.back {
+        display: inline-block;
+        margin: 0 16px 8px 0;
+        color: #e94560;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      a.back:hover { text-decoration: underline; }
+      .count {
+        color: #e94560;
+        font-weight: 600;
+        margin-left: 8px;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.9em;
+      }
+      nav.toc {
+        margin: 0 0 36px 0;
+        padding: 16px 18px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+      }
+      nav.toc h2 {
+        font-size: 1rem;
+        color: #e94560;
+        margin: 0 0 12px 0;
+        font-weight: 600;
+      }
+      nav.toc ol {
+        margin: 0;
+        padding-left: 1.25em;
+        columns: 2;
+        column-gap: 24px;
+      }
+      nav.toc li { margin: 4px 0; break-inside: avoid; font-size: 0.92rem; }
+      nav.toc a { color: #e8e8e8; text-decoration: none; }
+      nav.toc a:hover { color: #e94560; }
+      article.person {
+        padding: 22px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      article.person h2 {
+        font-size: 1.35rem;
+        margin: 0 0 6px 0;
+        font-weight: 700;
+      }
+      .list-name {
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.55);
+        margin: 0 0 14px 0;
+      }
+      .from-letters, .researched {
+        margin: 10px 0;
+        padding: 12px 14px;
+        border-radius: 8px;
+      }
+      .from-letters {
+        background: rgba(255,255,255,0.06);
+        border-left: 3px solid #e94560;
+      }
+      .researched {
+        background: rgba(15,52,96,0.45);
+        border-left: 3px solid rgba(233,69,96,0.45);
+      }
+      .from-letters h3, .researched h3 {
+        margin: 0 0 8px 0;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #e94560;
+        font-weight: 600;
+      }
+      .from-letters p, .researched .res-body, .researched p {
+        margin: 0;
+        line-height: 1.55;
+        color: rgba(255,255,255,0.9);
+        font-size: 0.98rem;
+      }
+      .researched .res-body p { margin: 8px 0 0 0; }
+      .plaque-fields {
+        margin: 8px 0 12px 1.1em;
+        padding: 0;
+        line-height: 1.5;
+      }
+      .plaque-fields li { margin: 4px 0; }
+      a.ext { color: #e94560; }
+      a.ext:hover { text-decoration: underline; }
+      /* Links inside “In the letters” had no color of their own, so the
+         browser default blue (#0000EE) sat on the navy card at about 1.5:1.
+         #ffb3c1 is about 6:1 to 8:1 on that card. Scoped to these links only. */
+      .from-letters a, .from-letters a:visited {
+        color: #ffb3c1;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .from-letters a:hover { color: #ffe4ea; }
+      .note {
+        margin-top: 10px !important;
+        font-size: 0.9rem !important;
+        color: rgba(255,255,255,0.7) !important;
+      }
+      .footnote {
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.88rem;
+        color: rgba(255,255,255,0.65);
+        line-height: 1.5;
+      }
+      @media (max-width: 560px) {
+        nav.toc ol { columns: 1; }
+        h1 { font-size: 1.9rem; }
+      }
+
+      .story-block {
+        margin: 0 0 28px 0;
+        text-align: center;
+      }
+      .story-prompt {
+        margin: 0 0 10px;
+        font-size: 0.98rem;
+        opacity: 0.9;
+        line-height: 1.45;
+      }
+      a.story-btn {
+        display: inline-block;
+        min-width: 200px;
+        padding: 14px 18px;
+        background: #e94560;
+        border: 1px solid #e94560;
+        border-radius: 8px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a.story-btn:hover { background: #ff6b6b; }
+
+      a.story-btn.secondary {
+        display: inline-block;
+        margin-top: 10px;
+        background: transparent;
+        border: 2px solid #e94560;
+      }
+      a.story-btn.secondary:hover {
+        background: rgba(233, 69, 96, 0.15);
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="backs">
+        <a href="../" class="back">← Home</a>
+        <a href="index.html" class="back">← All Letters</a>
+        <a href="people.html" class="back">People Mentioned</a>
+      </div>
+      <h1>Those Who Served with Dad</h1>
+      <div class="subtitle">Military men in Austin H. Winn’s letters</div>
+      <p class="intro">
+        Shipmates, crewmates, training classmates, relatives and friends in service,
+        and named officers he flew with or tracked as fellow servicemen.
+        Home civilians, celebrities, and enemy leaders are omitted.
+        Counts are letter mention totals from the transcriptions.
+        Each entry separates what the letters say from outside research.
+      </p>
+            <div class="story-block">
+        <p class="story-prompt">If you know a person in this list, you can add their story to this site.</p>
+        <a class="story-btn" href="../stories/?from=those-who-served.html">Add to the Story</a>
+        <a class="story-btn secondary" href="../photos/?from=those-who-served.html">Add a Photo</a>
+      </div>
+      <nav class="toc" aria-label="Alphabetical list">
+        <h2>55 men · alphabetical by last name</h2>
+        <ol>
+        <li><a href="#jesse-acombs">Jesse Acombs</a> <span class="count">1</span></li>
+        <li><a href="#alexander-alexion">Alexander Alexion</a> <span class="count">1</span></li>
+        <li><a href="#armstrong">Armstrong</a> <span class="count">2</span></li>
+        <li><a href="#beattie">Beattie</a> <span class="count">1</span></li>
+        <li><a href="#l-e-binder">L. E. Binder</a> <span class="count">4</span></li>
+        <li><a href="#john-bishop">John Bishop</a> <span class="count">16</span></li>
+        <li><a href="#boley">Boley</a> <span class="count">1</span></li>
+        <li><a href="#frank-bonds-s-boy">Frank Bonds&#x27;s boy</a> <span class="count">3</span></li>
+        <li><a href="#p-f-butler">P. F. Butler</a> <span class="count">1</span></li>
+        <li><a href="#caunce">Caunce</a> <span class="count">1</span></li>
+        <li><a href="#clifford">Clifford</a> <span class="count">13</span></li>
+        <li><a href="#e-a-cook">E. A. Cook</a> <span class="count">48</span></li>
+        <li><a href="#couell">Couell</a> <span class="count">1</span></li>
+        <li><a href="#ira-cutrell">Ira Cutrell</a> <span class="count">1</span></li>
+        <li><a href="#w-e-cutrer">W. E. Cutrer</a> <span class="count">1</span></li>
+        <li><a href="#czajkoski">Czajkoski</a> <span class="count">1</span></li>
+        <li><a href="#t-n-daniels">T. N. Daniels</a> <span class="count">1</span></li>
+        <li><a href="#johnny-doganges">Johnny Doganges</a> <span class="count">1</span></li>
+        <li><a href="#sgt-dyckl">Sgt. Dyckl</a> <span class="count">1</span></li>
+        <li><a href="#ferdman">Ferdman</a> <span class="count">1</span></li>
+        <li><a href="#g-j-fiegel">G. J. Fiegel</a> <span class="count">2</span></li>
+        <li><a href="#lieutenant-finnigan">Lieutenant Finnigan</a> <span class="count">1</span></li>
+        <li><a href="#st-john-handwerker">St. John Handwerker (John J. “Jim” Handwerker)</a> <span class="count">11</span></li>
+        <li><a href="#lt-hicks">Lt. Hicks</a> <span class="count">1</span></li>
+        <li><a href="#mr-albert-hutchinson">Mr. Albert Hutchinson</a> <span class="count">1</span></li>
+        <li><a href="#william-hutchinson">William Hutchinson</a> <span class="count">7</span></li>
+        <li><a href="#w-f-jones">W. F. Jones</a> <span class="count">1</span></li>
+        <li><a href="#harvey-kinney">Harvey Kinney</a> <span class="count">8</span></li>
+        <li><a href="#leon-l-lowry">Leon L. Lowry</a> <span class="count">5</span></li>
+        <li><a href="#lucas">Lucas</a> <span class="count">16</span></li>
+        <li><a href="#major-maley">Major Maley</a> <span class="count">1</span></li>
+        <li><a href="#paul-s-mcbride">Paul S. McBride</a> <span class="count">11</span></li>
+        <li><a href="#mcknight">McKnight</a> <span class="count">1</span></li>
+        <li><a href="#meszaros">Meszaros (George)</a> <span class="count">2</span></li>
+        <li><a href="#mieler">Mieler</a> <span class="count">1</span></li>
+        <li><a href="#morey">Morey</a> <span class="count">1</span></li>
+        <li><a href="#munoz">Munoz</a> <span class="count">1</span></li>
+        <li><a href="#parry">Parry</a> <span class="count">1</span></li>
+        <li><a href="#george-phillips">George Phillips</a> <span class="count">5</span></li>
+        <li><a href="#philly">Philly</a> <span class="count">1</span></li>
+        <li><a href="#col-roberts">Col. Roberts</a> <span class="count">1</span></li>
+        <li><a href="#c-a-rowe">C. A. Rowe</a> <span class="count">1</span></li>
+        <li><a href="#waits-sampson">Waits Sampson</a> <span class="count">40</span></li>
+        <li><a href="#jack-sides">Jack Sides</a> <span class="count">131</span></li>
+        <li><a href="#k-g-smith">K. G. Smith</a> <span class="count">4</span></li>
+        <li><a href="#sgt-smith">Sgt. Smith</a> <span class="count">1</span></li>
+        <li><a href="#turner">Turner</a> <span class="count">7</span></li>
+        <li><a href="#wagaman">Wagaman</a> <span class="count">1</span></li>
+        <li><a href="#weinrich">Weinrich</a> <span class="count">1</span></li>
+        <li><a href="#a-v-winn">A. V. Winn (Alden Vernon Winn)</a> <span class="count">28</span></li>
+        <li><a href="#robert-winn">Robert Winn</a> <span class="count">8</span></li>
+        <li><a href="#winzer">Winzer</a> <span class="count">2</span></li>
+        <li><a href="#warren-d-withee">Warren D. Withee</a> <span class="count">30</span></li>
+        <li><a href="#woolson">Woolson</a> <span class="count">1</span></li>
+        <li><a href="#john-d-wynne">John D. Wynne</a> <span class="count">2</span></li>
+        </ol>
+      </nav>
+
+      <article class="person" id="jesse-acombs">
+        <h2><a href="post/jesse-acombs.html" style="color:inherit;text-decoration:none">Jesse Acombs</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Jesse Acombs</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Primary flight instructor Austin named after a lesson that included acrobatics.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="alexander-alexion">
+        <h2><a href="post/alexander-alexion.html" style="color:inherit;text-decoration:none">Alexander Alexion</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Alexander Alexion</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Named once among the officers on Austin’s new B-29 crew in July 1945 (with K. G. Smith, Doganges, and Butler). Likely the “Alexander Alepine” signature on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a> (spelling uncertain).</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin named “Alexander Alexion” among the four officers on his new crew, with K. G. Smith, Johnny Doganges, and P. F. Butler. The letter does not give his duty.</p>
+<p>FACT from the photograph: The ink over the fifth standing man appears to read “Alexander Alexion.” It does not look like “Alepine.”</p>
+<p>Public records add the name and the group, not the crew. FACT from the Fairhaven cemetery record: Alexander Alexion, born 1 January 1917 in New Bedford, Massachusetts, died 13 November 1984 in Fairhaven, son of Mark Alexion and Vasiliki Tsikas. The record says “War Served WWII,” “Branch Served USA,” “Unit Served 19 Bombardment Group,” “Rank 1st Lt.” It does not name a squadron, a crew, or an airplane.</p>
+<p>FACT from the University of Kansas finding aid: “17 personal letters written by Lieutenant Alexander Alexion (19th Bomb Group - 934 Squad) while he was stationed at Great Bend Army Airfield, Great Bend, Kansas,” dated 1944–1945. The aid prints “934 Squad.” That figure is not the 93rd Bomb Squadron in Austin’s address, and it is not corrected here. The aid does not name a crew, Guam, or an airplane.</p>
+<p>FACT from an award-card transcription: 1st Lieutenant Alexander Alexion, service number O-2063321, Distinguished Flying Cross, order number 24, date 8/6/1945. The Group/Squadron line on that card is blank. He is not on the 20th Air Force association’s 19th Bomb Group A index.</p>
+<p>HYPOTHESIS: The New Bedford lieutenant is the officer Austin named. The name is uncommon and two pages say 19th Bomb Group, but neither page puts him on Austin’s crew, so that identification stays with the letters. His recorded birthplace is New Bedford, not Annapolis. The 8 July letter says the bombardier lived in Annapolis, so this record does not make Alexion that bombardier.</p>
+<p>Sources: <a class="ext" href="http://fairhavencemeteries.com/grave/7445">Fairhaven cemetery — Alexander Alexion</a>; <a class="ext" href="https://archives.lib.ku.edu/repositories/3/resources/2129">Kenneth Spencer Research Library — Lt. Alexander Alexion letters</a>; <a class="ext" href="https://www.armyaircorpsmuseum.org/nara-award-cards/alexion-alexander-a3808-distinguished-flying-cross.cfm">Army Air Corps Museum — Alexander Alexion DFC card</a>; <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=a">20af.org — 19th Bomb Group roster (A)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="armstrong">
+        <h2><a href="post/armstrong.html" style="color:inherit;text-decoration:none">Armstrong</a> <span class="count">2</span></h2>
+        <p class="list-name">Mentioned in letters as: Armstrong</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Original bombardier on Austin’s crew; left sick in California (Mather Field) before combat. Appears with Cook and Phillips in the Great Bend crew photo.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Original bombardier on Austin’s Cook crew; left sick at Mather Field before combat; appears with Cook and Phillips in the Great Bend crew photo. Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="beattie">
+        <h2><a href="post/beattie.html" style="color:inherit;text-decoration:none">Beattie</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Beattie</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Listed as a gunner on the Lucas crew roster Austin wrote out in July 1945 (City of Charlottesville period).</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Gunner on the Lucas crew roster Austin wrote in July 1945 (City of Charlottesville period, 19th BG). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="l-e-binder">
+        <h2><a href="post/l-e-binder.html" style="color:inherit;text-decoration:none">L. E. Binder</a> <span class="count">4</span></h2>
+        <p class="list-name">Mentioned in letters as: L. E. Binder</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Navigator on Austin’s earlier crew (also written BINONER / Bindue). His father died while they were overseas; Austin later reported Bindue’s plane was shot down off Japan with four parachutes seen.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Navigator on Austin’s earlier Cook crew (letters also BINONER / Bindue). Austin later reported Bindue’s plane shot down off Japan with four parachutes seen. No matching MACR / ABMC plaque identified under Binder for 19th BG.
+<p class="note">Registry search attempted; not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="john-bishop">
+        <h2><a href="post/john-bishop.html" style="color:inherit;text-decoration:none">John Bishop</a> <span class="count">16</span></h2>
+        <p class="list-name">Mentioned in letters as: John Bishop</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Hometown friend Austin tracked through the war: back at Ft. Meade, Maryland, expecting to go overseas (May 1944); by February 1945 Austin heard from Geraldine that John B. was a prisoner of Germany and asked home to confirm; by mid-1945 he asked how John and A.V. looked after return to the States.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Letters place him at Ft. Meade then as a German POW returning home. Public POW/valor hits for other John Bishops (e.g., Marine Philippines POW; 26th Infantry Silver Star) do not carry matching Tennessee / Ft. Meade context, so no identity is claimed.
+<p class="note">Not independently verified beyond the letters. Registry search attempted.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="boley">
+        <h2><a href="post/boley.html" style="color:inherit;text-decoration:none">Boley</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Boley</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Bombardier on the Lucas crew list Austin recorded in July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Bombardier on the Lucas crew list (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="frank-bonds-s-boy">
+        <h2><a href="post/frank-bonds-s-boy.html" style="color:inherit;text-decoration:none">Frank Bonds&#x27;s boy</a> <span class="count">3</span></h2>
+        <p class="list-name">Mentioned in letters as: Frank Bonds&#x27;s boy</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Son of Frank Bonds; Austin asked whether anyone had heard from him after the North Africa campaign and later noted he still had no word.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters. Given name never stated in the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="p-f-butler">
+        <h2><a href="post/p-f-butler.html" style="color:inherit;text-decoration:none">P. F. Butler</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: P. F. Butler</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Named once among the officers on Austin’s new July 1945 crew. Matches “Paul Butler” on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “P.F. Butler” among the four officers on his new crew.</p>
+<p>FACT from the photograph: The ink under the kneeling man at the far left appears to read “Paul Butler.”</p>
+<p>HYPOTHESIS: That “Paul Butler” is the letters’ P. F. Butler. The photograph supplies Paul; the letters supply only P. F.</p>
+<p>FACT from the roster: The 20th Air Force association’s 19th Bomb Group B index does not list Butler.</p>
+<p>HYPOTHESIS, not claimed: A 2006 obituary of Paul F. Butler of Bridgewater, Massachusetts, says he was born in Cambridge on 1 July 1922, Harvard College class of 1944, and “served in the U.S. Air Force as a radar navigator bombarder, rising to the rank of Lieutenant Colonel.” It does not name the 19th Bomb Group, the 93rd Bomb Squadron, a B-29, Guam, Annapolis, or a crew. Harvard plus radar only suggests the unnamed special instrument operator in the 29 July 1945 letter, and Cambridge is not Annapolis, so he is not the bombardier.</p>
+<p>Sources: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=b">20af.org — 19th Bomb Group roster (B)</a>; <a class="ext" href="https://www.currentobituary.com/obit/30297">Current Obituary — Paul F. Butler, 2006</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="caunce">
+        <h2><a href="post/caunce.html" style="color:inherit;text-decoration:none">Caunce</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Caunce</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>When Capt. Cook became operations officer (March 1945), Austin wrote that their new airplane commander was “a nice fellow Caunce.” Lucas soon appears as A/C in later letters.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+When Capt. Cook became operations officer (March 1945), Austin wrote their new airplane commander was “a nice fellow Caunce.” Lucas soon appears as A/C. Full name / rank not found in public unit lists searched.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="clifford">
+        <h2><a href="post/clifford.html" style="color:inherit;text-decoration:none">Clifford</a> <span class="count">13</span></h2>
+        <p class="list-name">Mentioned in letters as: Clifford</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Relative/friend Austin wrote V-mail throughout training and combat. Letters place him on desert maneuvers (Austin’s California train passed that area), then New Guinea by March 1944; by July 1945 he had enough points to leave the Army but expected to stay overseas longer. Surname only in the letters.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+New Guinea / desert-maneuvers service is clear in the letters, but without a given name no independent roster match is possible.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="e-a-cook">
+        <h2><a href="post/e-a-cook.html" style="color:inherit;text-decoration:none">E. A. Cook</a> <span class="count">48</span></h2>
+        <p class="list-name">Mentioned in letters as: E. A. Cook</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Airplane commander of Austin’s early B-29 crew (Capt., later Major); roommate at Great Bend; wife Betty; plane nicknamed Battling/Battin Betsy. Later operations officer in the 19th Bomb Group. Austin often flew and roomed with him.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Capt. / Major E. A. Cook (letters)</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces</li>
+<li><strong>Unit:</strong> 19th Bomb Group (VH), Great Bend training then Guam combat; later operations officer</li>
+<li><strong>Activity During WWII:</strong> Airplane commander of Austin’s early B-29 crew (wife Betty; plane Battling/Battin Betsy); roommate at Great Bend; later ops officer when Caunce / Lucas took A/C.</li>
+</ul>
+<p>No independent public biography or ABMC plaque matched with certainty (common surname). Service details above come from Austin’s letters within the verified 19th BG / 93rd Squadron world (Austin himself is named on the City of Memphis plaque). Do not confuse with unrelated Cooks in other bomb groups.</p>
+<p class="note">Registry search attempted (ABMC / unit histories); no clear personal plaque found.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="couell">
+        <h2><a href="post/couell.html" style="color:inherit;text-decoration:none">Couell</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Couell</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Tail gunner on the Lucas crew roster of July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Tail gunner on the Lucas crew roster (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="ira-cutrell">
+        <h2><a href="post/ira-cutrell.html" style="color:inherit;text-decoration:none">Ira Cutrell</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Ira Cutrell</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Enlisted man on Austin’s new July 1945 crew list. May correspond to one of the harder-to-read standing signatures (Ricker / Cotter / Frost) on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>; handwriting match is uncertain.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “Ira Cutrell” among the enlisted men on his new crew.</p>
+<p>FACT from the photograph: The ink over the third standing man appears to read “Ira Cutrell,” not “Leo C. Wall.”</p>
+<p>FACT from the obituaries: Ira Glenn Cutrell Sr. of Windsor, North Carolina, died 13 September 2008. The Pilot notice says he “served in the Army Air Corps during World War II.” The Washington Daily News says “He served in the Army Air Corp during World War II.” Neither notice names a B-29, the 19th Bomb Group, a squadron, or a crew. Those obituaries alone do not identify Austin’s crewman.</p>
+<p>FACT from a county veterans table: A Hyde County World War II list, compiled from interviews and discharge papers, has a row for “Cutrell, Ira Glenn (1925–2008),” hometown Fairfield, rank S/Sgt, branch Army, unit “93rd Bomb Sqd; AAF,” entered 08/43, discharged 12/45, Asiatic/Pacific, remarks “3 Bronze Stars; Dist. Flying Cross w/ 2 Bronze Stars.” The same table uses “93rd Bomb Group; 8th AF” for a different man, so this line does say Squadron. It does not say 19th Bomb Group, B-29, Guam, or a crew. He is not on the 20th Air Force association’s 19th Bomb Group C index.</p>
+<p>HYPOTHESIS: The Hyde County staff sergeant and the Windsor obituary are the same Ira Glenn Cutrell. A further hypothesis is that he is the letters’ Ira Cutrell, because Austin’s squadron was the 93rd. The table never says 19th Bomb Group, so that crew identification stays with the letters.</p>
+<p>Sources: <a class="ext" href="https://www.pilotonline.com/obituaries/ira-cutrell-va/">Virginian-Pilot — Ira Glenn Cutrell Sr.</a>; <a class="ext" href="https://www.thewashingtondailynews.com/news/ira-cutrell-7962">Washington Daily News — Ira Cutrell</a>; <a class="ext" href="https://www.ncgenweb.us/hyde/military/clarkeroy_wwII.htm">Hyde County WWII veterans (Clarke list)</a>; <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=c">20af.org — 19th Bomb Group roster (C)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="w-e-cutrer">
+        <h2><a href="post/w-e-cutrer.html" style="color:inherit;text-decoration:none">W. E. Cutrer</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: W. E. Cutrer</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Enlisted man on Austin’s new July 1945 crew list. May correspond to one of the harder-to-read standing signatures (Ricker / Cotter / Frost) on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>; handwriting match is uncertain.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “W.E. Cutrer” among the enlisted men on his new crew.</p>
+<p>FACT from the photograph: The ink over the fourth standing man appears to read “W. E. Cutrer,” not “W. E. French.”</p>
+<p>HYPOTHESIS: That signature is the letters’ W. E. Cutrer. Nothing further identifies him.</p>
+<p>FACT from the roster: The 19th Bomb Group C index does not list Cutrer. No obituary or award card found here names a W. E. Cutrer with the 19th Bomb Group, a B-29, or this crew.</p>
+<p>Source: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=c">20af.org — 19th Bomb Group roster (C)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="czajkoski">
+        <h2><a href="post/czajkoski.html" style="color:inherit;text-decoration:none">Czajkoski</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Czajkoski</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Gunner on the Lucas crew roster Austin wrote in July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Gunner on the Lucas crew roster (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="t-n-daniels">
+        <h2><a href="post/t-n-daniels.html" style="color:inherit;text-decoration:none">T. N. Daniels</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: T. N. Daniels</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Enlisted man on Austin’s new July 1945 crew list. Matches “Tommy Daniels” on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “T.N. Daniels” among the enlisted men on his new crew.</p>
+<p>FACT from the photograph: The ink under the fourth kneeling man appears to read “Tommy Daniels.”</p>
+<p>HYPOTHESIS: That “Tommy Daniels” is the letters’ T. N. Daniels. Tommy for T is a guess.</p>
+<p>FACT from the roster: The 19th Bomb Group D index does not list Daniels. No obituary or award card found here names a T. N. or Tommy Daniels with the 19th Bomb Group, a B-29, or this crew.</p>
+<p>Source: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=d">20af.org — 19th Bomb Group roster (D)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="johnny-doganges">
+        <h2><a href="post/johnny-doganges.html" style="color:inherit;text-decoration:none">Johnny Doganges</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Johnny Doganges</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Named once among the officers on Austin’s new July 1945 crew. Likely the “J. DeGange” signature on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “Johnny Doganges” among the four officers on his new crew.</p>
+<p>FACT from the photograph: The ink under the second kneeling man appears to read “J. Doganges.” It does not clearly read DeGange.</p>
+<p>HYPOTHESIS: That “J. Doganges” is the letters’ Johnny Doganges. The photograph gives an initial; the letters give Johnny.</p>
+<p>FACT from the roster: The 19th Bomb Group D index does not list Doganges. No obituary or award card found here names Johnny Doganges, a crew, or an airplane.</p>
+<p>Source: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=d">20af.org — 19th Bomb Group roster (D)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="sgt-dyckl">
+        <h2><a href="post/sgt-dyckl.html" style="color:inherit;text-decoration:none">Sgt. Dyckl</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Sgt. Dyckl</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Austin called him a kind of mascot of the crew—always seeing them off and meeting them on return; flew two missions with them; formerly a school principal.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="ferdman">
+        <h2><a href="post/ferdman.html" style="color:inherit;text-decoration:none">Ferdman</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Ferdman</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Radio man on the Lucas crew roster of July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Radio man on the Lucas crew roster (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="g-j-fiegel">
+        <h2><a href="post/g-j-fiegel.html" style="color:inherit;text-decoration:none">G. J. Fiegel</a> <span class="count">2</span></h2>
+        <p class="list-name">Mentioned in letters as: G. J. Fiegel</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Master Sergeant engineer on Austin’s new July 1945 crew; Austin noted Fiegel had about 22 missions when he took the crew. Likely the “H. Feigel” signature on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a> (initial/spelling differ).</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “G. J. Fiegel” among the enlisted men on his new crew. On 7 July he wrote, “my engineer, Master Sgt. Fiegel has 22.”</p>
+<p>FACT from the photograph: The ink over the standing man at the far left appears to read “H. Feigel.”</p>
+<p>HYPOTHESIS: That “H. Feigel” is the letters’ G. J. Fiegel. The initial and the spelling both differ, so the join stays a handwriting hypothesis.</p>
+<p>FACT from the rosters: The 20th Air Force association’s 19th Bomb Group indexes for F and G do not list Fiegel or Feigel. No newspaper, award card, or obituary found here names a Master Sergeant G. J. Fiegel with this crew or airplane. He is not Col. Leland G. Fiegel of Eighth Air Force command.</p>
+<p>Sources: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=f">20af.org — 19th Bomb Group roster (F)</a>; <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=g">20af.org — 19th Bomb Group roster (G)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="lieutenant-finnigan">
+        <h2><a href="post/lieutenant-finnigan.html" style="color:inherit;text-decoration:none">Lieutenant Finnigan</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Lieutenant Finnigan</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Officer at Miami Beach early in Austin’s training who told him the other boys had already shipped out.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="st-john-handwerker">
+        <h2><a href="post/st-john-handwerker.html" style="color:inherit;text-decoration:none">St. John Handwerker (John J. “Jim” Handwerker)</a> <span class="count">11</span></h2>
+        <p class="list-name">Mentioned in letters as: St. John Handwerker</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Fellow B-29 airplane commander from Memphis; Austin wrote about the City of Memphis on their field, asked his mother about newspaper clippings, and arranged for Handwerker to carry film/pictures home.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> John J. “Jim” Handwerker (letters: St. John / Lt. Handwerker)</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces</li>
+<li><strong>Hometown:</strong> Memphis, Tennessee</li>
+<li><strong>Activity During WWII:</strong> Airplane commander / pilot of B-29A 42-93917 “City of Memphis” (also “Nipp On Ese Nipper”), 19th Bomb Group, 93rd Squadron, Pacific theater.</li>
+</ul>
+<p>A Memphis plaque dedicated in 1998 by the B-29 Club of Memphis names John J. “Jim” Handwerker as pilot of the City of Memphis and lists Austin H. Winn among thirteen other pilots associated with the ship—matching Dad’s letters about Handwerker, the City of Memphis on their field, and film Handwerker carried home.</p>
+<p>Sources: <a class="ext" href="https://readtheplaque.com/plaque/city-of-memphis-b-29">readtheplaque.com — City of Memphis B-29 plaque</a>; <a class="ext" href="https://usaaf-noseart.co.uk/plane.php?plane=city-of-memphis-42-93917">usaaf-noseart.co.uk — B-29A 42-93917, 19th BG / 93rd Sq</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="lt-hicks">
+        <h2><a href="post/lt-hicks.html" style="color:inherit;text-decoration:none">Lt. Hicks</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Lt. Hicks</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Bombardier from Kentucky who joined Austin’s crew in training; later flew with another crew that force-landed at Iwo Jima.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="mr-albert-hutchinson">
+        <h2><a href="post/mr-albert-hutchinson.html" style="color:inherit;text-decoration:none">Mr. Albert Hutchinson</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Mr. Albert Hutchinson</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Austin asked which Seabee (CB) outfit Mr. Albert Hutchinson was in—distinct from cousin William.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Austin asked which Seabee (Naval Construction Battalion / CB) outfit Mr. Albert Hutchinson was in—distinct from cousin William. Branch intent is clear in the letters; specific battalion not found in public Seabee rosters searched.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="william-hutchinson">
+        <h2><a href="post/william-hutchinson.html" style="color:inherit;text-decoration:none">William Hutchinson</a> <span class="count">7</span></h2>
+        <p class="list-name">Mentioned in letters as: William Hutchinson</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Cousin William (also Hutch / Hutcherson). Major/Col. Lowry, who had been at Dyersburg, knew him and asked after him; Lowry later said William had written and that William’s brother on Guam had visited.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Cousin William (Hutch / Hutcherson). Col. Lowry (93rd BS), formerly at Dyersburg, knew him and later said William had written and that William’s brother on Guam had visited. Service branch/unit never clearly stated in Austin’s letters; no independent bio claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="w-f-jones">
+        <h2><a href="post/w-f-jones.html" style="color:inherit;text-decoration:none">W. F. Jones</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: W. F. Jones</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Enlisted man on Austin’s new July 1945 crew list. Matches “Warren Jones” on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “W.F. Jones” among the enlisted men on his new crew.</p>
+<p>FACT from the photograph: The ink under the center kneeling man appears to read “Warren Jones.”</p>
+<p>HYPOTHESIS: That “Warren Jones” is the letters’ W. F. Jones. The photograph supplies Warren; the letters supply only W. F.</p>
+<p>FACT from the rosters, and not this man: The 19th Bomb Group J index lists Emerson Jones (staff sergeant, 28th Bomb Squadron) and William H. Jones Jr. (technical sergeant, 30th Bomb Squadron). Neither is W. F. Jones, and neither is claimed. No obituary found here names a Warren or W. F. Jones on this crew.</p>
+<p>Sources: <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=j">20af.org — 19th Bomb Group roster (J)</a>; <a class="ext" href="https://www.20af.org/jones-emerson-j5318-19bg.cfm">20af.org — Emerson Jones</a>; <a class="ext" href="https://www.20af.org/jones-william-j3861-19bg.cfm">20af.org — William H. Jones Jr.</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="harvey-kinney">
+        <h2><a href="post/harvey-kinney.html" style="color:inherit;text-decoration:none">Harvey Kinney</a> <span class="count">8</span></h2>
+        <p class="list-name">Mentioned in letters as: Harvey Kinney</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Correspondent Austin wrote through training and overseas (sometimes Harve). Letters place him on furlough, then transferred to Seattle; Austin kept exchanging letters into 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters. Exact unit not given in Austin’s letters.</div>
+        </div>
+      </article>
+      <article class="person" id="leon-l-lowry">
+        <h2><a href="post/leon-l-lowry.html" style="color:inherit;text-decoration:none">Leon L. Lowry</a> <span class="count">5</span></h2>
+        <p class="list-name">Mentioned in letters as: Leon L. Lowry</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Squadron/commanding officer Austin slept near and flew under (Major Lowery, later Lt. Col./Col. Lowry). Formerly at Dyersburg; knew cousin William Hutchinson and asked Austin to pass hellos.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Col. Leon L. Lowry (letters also Major / Lt. Col. Lowery)</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces</li>
+<li><strong>Unit:</strong> Commanding Officer, 93rd Bomb Squadron, 19th Bomb Group (per address Austin sent home)</li>
+<li><strong>Activity During WWII:</strong> Squadron CO Austin slept near and flew under; previously at Dyersburg; knew cousin William Hutchinson.</li>
+</ul>
+<p>The 93rd Bomb Squadron is a historically documented component of the 19th Bomb Group (Philippines 1941 through B-29 Guam). Austin’s May 1945 address block names “Col. Leon L. Lowry / Commanding Officer / 93rd Bomb SQDN.” Independent public bio page for this Lowry not found; do not equate to similarly named infantry veterans.</p>
+<p>Sources (unit): <a class="ext" href="http://lanbob.com/lanbob/FP-19BG/H-UntHis/G19-1945.htm">19th BG (VH) 1945 unit history — 93rd Squadron</a>; <a class="ext" href="https://www.armyaircorpsmuseum.org/19th_bombardment_group.cfm">Army Air Corps Museum — 19th BG</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="lucas">
+        <h2><a href="post/lucas.html" style="color:inherit;text-decoration:none">Lucas</a> <span class="count">16</span></h2>
+        <p class="list-name">Mentioned in letters as: Lucas</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Airplane commander (1st Lt.) from Charlottesville, Virginia; flew with Austin on “City of Charlottesville.” Austin later became an A/C himself while Lucas continued with the old crew.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Lucas (given name not stated in letters)</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces (1st Lt., airplane commander)</li>
+<li><strong>Hometown:</strong> Charlottesville, Virginia (per letters)</li>
+<li><strong>Activity During WWII:</strong> A/C of B-29 “City of Charlottesville,” 19th Bomb Group, with Austin as pilot on the same crew before Austin became an A/C himself.</li>
+</ul>
+<p>Nose-art research lists <em>City of Charlottesville</em> with the 19th Bomb Group. The group’s own 1945 history notes that 314th Wing B-29s were commonly named for U.S. cities tied to crew members—consistent with Lucas naming the ship for Charlottesville. Independent full name / serial / mission log for Lucas not found.</p>
+<p>Sources: <a class="ext" href="http://www.usaaf-noseart.co.uk/theme.php?theme=9">usaaf-noseart.co.uk — City Of Charlottesville, 19th BG</a>; <a class="ext" href="http://lanbob.com/lanbob/FP-19BG/H-UntHis/G19-1945.htm">19th BG (VH) 1945 unit history (city-name practice)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="major-maley">
+        <h2><a href="post/major-maley.html" style="color:inherit;text-decoration:none">Major Maley</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Major Maley</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Assistant operations officer; when another pilot broke a leg, Maley took that crew and Austin got his overseas chance with the group.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="paul-s-mcbride">
+        <h2><a href="post/paul-s-mcbride.html" style="color:inherit;text-decoration:none">Paul S. McBride</a> <span class="count">11</span></h2>
+        <p class="list-name">Mentioned in letters as: Paul S. McBride</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Hometown friend Austin also called Paul Sales/Sale. Austin copied his Navy address: Paul S McBride, S 2/C, Radar Operations School, Class 1-B, San Diego, Calif.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Paul S. McBride</li>
+<li><strong>Branch of Service:</strong> U.S. Navy</li>
+<li><strong>Hometown:</strong> Covington, Tennessee</li>
+<li><strong>Activity During WWII:</strong> Radar Operator School, Point Loma, California; Pacific theater service June 1943–February 1946; discharged as radarman second class (RD2).</li>
+</ul>
+<p>Published obituary matches the letter world: Covington native, Byars Hall High School 1943, and Navy radar training as Austin copied—“Paul S McBride, S 2/C, Radar Operations School… San Diego.” Austin also wrote that Paul was “doing fine in the Navy” and expected to go aboard ship.</p>
+<p>Source: <a class="ext" href="https://www.memorialfuneralhome.com/obituaries/paul-s-mcbride">Memorial Funeral Homes obituary (Paul S. McBride, 1924–2014)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="mcknight">
+        <h2><a href="post/mcknight.html" style="color:inherit;text-decoration:none">McKnight</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: McKnight</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Radio operator from Tennessee whom Austin met; kin to families around Nankipoo.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="meszaros">
+        <h2><a href="post/meszaros.html" style="color:inherit;text-decoration:none">Meszaros (George)</a> <span class="count">2</span></h2>
+        <p class="list-name">Mentioned in letters as: Meszaros</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Special Instrument Operator on the Lucas crew; Austin also called him George / George Mezzaro and mentioned his pet turtles.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Special Instrument Operator on the Lucas / City of Charlottesville crew; Austin also called him George. Other WWII Meszaros airmen online belong to different units/losses—not equated here.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="mieler">
+        <h2><a href="post/mieler.html" style="color:inherit;text-decoration:none">Mieler</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Mieler</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>CFC gunner on the Lucas crew roster of July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+CFC gunner on the Lucas crew roster (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="morey">
+        <h2><a href="post/morey.html" style="color:inherit;text-decoration:none">Morey</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Morey</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Primary training classmate Austin flew with under instructor Mr. Cattron (described as Scotch/Irish).</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="munoz">
+        <h2><a href="post/munoz.html" style="color:inherit;text-decoration:none">Munoz</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Munoz</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Primary training classmate in the same student flight as Morey and Weinrich.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="parry">
+        <h2><a href="post/parry.html" style="color:inherit;text-decoration:none">Parry</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Parry</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Navigator on the Lucas crew roster of July 1945.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Navigator on the Lucas crew roster (July 1945). Surname only; no independent match claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="george-phillips">
+        <h2><a href="post/george-phillips.html" style="color:inherit;text-decoration:none">George Phillips</a> <span class="count">5</span></h2>
+        <p class="list-name">Mentioned in letters as: George Phillips</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Engineer on Austin’s crew; later moved to Ground Training with Cook and was promoted to 1st Lt., ending his combat missions. Also on the Great Bend crew photo.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Engineer on Austin’s crew; later Ground Training with Cook; promoted 1st Lt. Distinct from Col. Phillips on training memos. Common name; no independent bio claimed.
+<p class="note">Not independently verified beyond the letters.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="philly">
+        <h2><a href="post/philly.html" style="color:inherit;text-decoration:none">Philly</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Philly</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Crewmate whose hair George (SIO) was cutting in an April 1945 letter; full name not given.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="col-roberts">
+        <h2><a href="post/col-roberts.html" style="color:inherit;text-decoration:none">Col. Roberts</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Col. Roberts</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Commanding officer promoted from Lt. Col. to full Colonel; Austin wrote he had been with the 19th Bomb Group in the Philippines when Japan invaded.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Col. John A. Roberts Jr. (letters: Col. / Lt. Col. Roberts)</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces</li>
+<li><strong>Activity During WWII:</strong> Commanding officer, 19th Bombardment Group (VH); assumed command 16 July 1944; led the group’s first Tokyo mission from Guam (25 Feb 1945) aboard the lead aircraft.</li>
+</ul>
+<p>Austin wrote (Oct 1944) that their CO Lt. Col. Roberts had just been promoted to full Colonel and “was one of the boys on the Phillipian when the Japs invaded it… in the 19th Bomb Group then.” Official 19th BG (VH) unit history and Army Air Forces museum commander lists confirm Col. John A. Roberts Jr. commanded the reconstituted B-29 group through the Guam campaign—matching rank, timing, and Philippines/19th BG background in the letters.</p>
+<p>Sources: <a class="ext" href="http://lanbob.com/lanbob/FP-19BG/H-UntHis/G19-1945.htm">19th BG (VH) 1945 unit history transcript</a>; <a class="ext" href="https://www.armyaircorpsmuseum.org/19th_bombardment_group.cfm">Army Air Corps Museum — 19th Bombardment Group commanders</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="c-a-rowe">
+        <h2><a href="post/c-a-rowe.html" style="color:inherit;text-decoration:none">C. A. Rowe</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: C. A. Rowe</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Enlisted man on Austin’s new July 1945 crew list. May correspond to one of the harder-to-read standing signatures (Ricker / Cotter / Frost) on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>; handwriting match is uncertain.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>FACT from the letters: On 4 July 1945 Austin listed “C.A. Rowe” among the enlisted men on his new crew.</p>
+<p>FACT from the photograph: The ink over the second standing man appears to read “C. A. Rowe.”</p>
+<p>HYPOTHESIS: That signature is the letters’ C. A. Rowe. Research did not find a public record that proves it.</p>
+<p>FACT from a public page, and not this man: The 19th Bomb Group file lists William T. Rowe, a 1st lieutenant, 28th Bomb Squadron, Air Medal dated 10 July 1945, General Order 140. Initials, rank, and squadron do not match an enlisted C. A. Rowe, so that file is not claimed. No obituary found here names C. A. Rowe with the 19th Bomb Group or this crew.</p>
+<p>Sources: <a class="ext" href="https://www.20af.org/rowe-william-r9196-19bg.cfm">20af.org — William T. Rowe</a>; <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=r">20af.org — 19th Bomb Group roster (R)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="waits-sampson">
+        <h2><a href="post/waits-sampson.html" style="color:inherit;text-decoration:none">Waits Sampson</a> <span class="count">40</span></h2>
+        <p class="list-name">Mentioned in letters as: Waits Sampson</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Hometown friend Austin wrote throughout the war (often with Jack). Austin got his address early, tracked long silences, and noted Waits had “about finished his schooling” (July 1943). Treated as a fellow serviceman to follow, but branch and unit are never stated clearly.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+No independent Tennessee roster / obituary match found under Waits Sampson with clear WWII unit. Unrelated Sampson casualties (e.g., USS Indianapolis) are different men.
+<p class="note">Not independently verified beyond the letters. Branch/unit not clear.</p>
+</div>
+        </div>
+      </article>
+            <article class="person" id="jack-sides">
+        <h2><a href="post/jack-sides.html" style="color:inherit;text-decoration:none">Jack Sides</a> <span class="count">131</span></h2>
+        <p class="list-name">Mentioned in letters as: Jack Sides, Jack, Jack S., Jock, Jace</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Hometown friend from Cherry who grew up with Dad. His mother is Miss Josie Belle; sister Estelle Sides appears in the letters; later he is going with Evelyn McBride (Uncle Melvin’s daughter). Early 1943 Austin keeps asking for Jack’s address and hears he is “getting it pretty tough” in training. In June 1943 Jack writes that he is helping make the motion picture <em>Guadalcanal Diary</em> (letter censored). In September 1943 they meet in Los Angeles—Jack tells Austin “all about the Marines,” stays overnight, and rides back to the airfield for Sunday parade. By mid-1944 Austin believes Jack is in the Marshalls / Saipan fight. In March 1945, on the same Marianas island where Austin’s B-29 group is based, Jack turns up as a casualty in the base hospital about twenty-five miles away. Austin hitchhikes repeatedly to visit him, eats supper with him once he is off the serious list, and misses seeing him off when he is evacuated by air toward Hawaii or the States. By April–May Jack is back in the States, later reported at Millington and walking around Ripley; in July he is home on rest leave in Marine uniform (and a swimming suit), writing Austin from home. He survives the war.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>Branch is clear from Dad’s own words: Marine Corps (Los Angeles visit, later “Marine uniforms”). Family confirmation matches the letters. Pacific timeline in the letters (training → <em>Guadalcanal Diary</em> work → Central Pacific islands → Marianas hospital casualty → air evacuation → Millington / home leave) is consistent with a Marine who fought in the Central Pacific and was wounded or otherwise hospitalized before war’s end—but the letters never name his regiment, division, or serial number.</p>
+<p>ABMC WWII Memorial Registry search (last name Sides, U.S. Marine Corps) returns plaques for Glenn Sides, Harold Sides, and Perrilon Sides—not Jack. A Tennessee filter for Sides does not surface him either. Public Army Air Forces records for other men named Jack Sides (e.g. fighter-group / ACG pilots tied to Texas or Alabama) do not match the Cherry, Tennessee hometown or Marine branch and were set aside. No Lauderdale County Find a Grave / newspaper match with unit or Purple Heart detail was verified on open sources at the time of this note.</p>
+<p class="note">Story above is drawn from Dad’s letters (primary source) plus family knowledge that he was a Marine who grew up with Dad. No independent service plaque or muster roll found yet; unit and exact wound remain unknown. Wrong-name airmen avoided.</p>
+</div>
+        </div>
+      </article>
+
+      <article class="person" id="k-g-smith">
+        <h2><a href="post/k-g-smith.html" style="color:inherit;text-decoration:none">K. G. Smith</a> <span class="count">4</span></h2>
+        <p class="list-name">Mentioned in letters as: K. G. Smith</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Co-pilot on Austin’s new July 1945 crew; Austin noted Smith had fewer missions than most of the enlisted men. Likely “Kent Smith C.P.” (co-pilot) on the City of Annapolis crew photograph in <a href="../manuscript/chapter-18-guam-north-field.html">manuscript chapter 18</a>.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<p>The letters name him K. G. Smith, co-pilot on Austin’s new July 1945 crew, with fewer missions than most of the enlisted men, and the crew photograph reads “Kent Smith C.P.” He is distinct from Sgt. Smith at Marfa and from Kate Smith. Public records add the name and the group, not the crew.</p>
+<p>The 20th Air Force association’s 19th Bomb Group file lists Kent G. Smith as a 1st lieutenant. The page title also places him with the 93rd Bomb Squadron. It records a Distinguished Flying Cross dated 2 October 1945, General Order 81, and says the file is incomplete. It does not name a crew, an airplane, or a duty. No newspaper account, Missing Air Crew Report, or Find a Grave memorial was found that identifies the co-pilot on Austin’s July crew, so that identification stays with the letters.</p>
+<p>Sources: <a class="ext" href="https://www.20af.org/smith-kent-s1108-19bg.cfm">20af.org — Kent G. Smith, 19th Bomb Group</a>; <a class="ext" href="https://www.20af.org/19th-bomb-group.cfm?ln=s">20af.org — 19th Bomb Group roster (S)</a>.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="sgt-smith">
+        <h2><a href="post/sgt-smith.html" style="color:inherit;text-decoration:none">Sgt. Smith</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Sgt. Smith</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>At Marfa, Austin rode under the hood in Sgt. Smith’s cockpit as observer during instrument work.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="turner">
+        <h2><a href="post/turner.html" style="color:inherit;text-decoration:none">Turner</a> <span class="count">7</span></h2>
+        <p class="list-name">Mentioned in letters as: Turner</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Cadet who shared a Los Angeles pass/suite with Austin. Distinct in the notes from Gene, Helen, John, and Grace Turner.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters. Given name not given for the cadet.</div>
+        </div>
+      </article>
+      <article class="person" id="wagaman">
+        <h2><a href="post/wagaman.html" style="color:inherit;text-decoration:none">Wagaman</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Wagaman</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Training mate Austin planned to go into town with for a show.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="weinrich">
+        <h2><a href="post/weinrich.html" style="color:inherit;text-decoration:none">Weinrich</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Weinrich</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Primary training classmate in Austin’s student flight under Mr. Cattron.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="a-v-winn">
+        <h2><a href="post/a-v-winn.html" style="color:inherit;text-decoration:none">A. V. Winn (Alden Vernon Winn)</a> <span class="count">28</span></h2>
+        <p class="list-name">Mentioned in letters as: A. V. Winn</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Fellow cadet/airman Austin first met as A.V. Winn from Washington state (also Alden / Alvin in the letters). They trained in the same world, kept writing, and later met on Guam—A.V. in B-24s with missions in, then on Okinawa. Austin asked how John and A.V. looked after returning to the States.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+WWII Memorial Registry honoree plaque (model entry for this page):
+<ul class="plaque-fields">
+<li><strong>Name:</strong> Alden Vernon Winn</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Force</li>
+<li><strong>Hometown:</strong> Wallula, Washington</li>
+<li><strong>Honored By:</strong> Brad Winn (Grandson)</li>
+<li><strong>Activity During WWII:</strong> Co-pilot, B-24 aircraft, 494th Bomb Group (H), 7th Air Force, 1945. Group stationed in Anguar Island, Palau Islands, and Okinawa. Missions include Philippine Islands, Japan, China, and certain Pacific islands.</li>
+</ul>
+<p>Matches Dad’s letters: Washington-state cadet (Walla Walla in letters), B-24s, Guam meeting, then Okinawa. Do not use Andrew O. Winn (different honoree).</p>
+<a class="ext" href="https://wwiiregistry.abmc.gov/honoree-plaque/?honoree_id=2199814">ABMC WWII Registry plaque (honoree_id=2199814)</a>
+<p class="note">Letters say Walla Walla; the plaque lists Wallula, Washington (nearby). ABMC plaque page may be WAF-blocked in some fetches; local plaque text preserved from prior capture.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="robert-winn">
+        <h2><a href="post/robert-winn.html" style="color:inherit;text-decoration:none">Robert Winn</a> <span class="count">8</span></h2>
+        <p class="list-name">Mentioned in letters as: Robert Winn</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Los Angeles classmate and later roommate (same class/section); wife joined him and he moved to town. Austin later noted Robert was in another bomb group on the same Pacific field and flew his first mission.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters. Not the same man as A.V. or Austin.</div>
+        </div>
+      </article>
+      <article class="person" id="winzer">
+        <h2><a href="post/winzer.html" style="color:inherit;text-decoration:none">Winzer</a> <span class="count">2</span></h2>
+        <p class="list-name">Mentioned in letters as: Winzer</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Pilot Austin flew with at Roswell; they had more time than others in the group. Later sent to Pratt, Kansas.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="warren-d-withee">
+        <h2><a href="post/warren-d-withee.html" style="color:inherit;text-decoration:none">Warren D. Withee</a> <span class="count">30</span></h2>
+        <p class="list-name">Mentioned in letters as: Warren D. Withee</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Oshkosh roommate from early cadet days through Roswell (Withee / Wither / Withie). Austin saw him off by train, later heard he became a co-pilot for a hometown friend, and still wrote him from Guam.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+Letters firmly place Warren D. Withee as Austin’s Oshkosh, Wisconsin roommate from cadet days through Roswell; later a co-pilot for a hometown friend. Public Withee pilots found online (George Withee B-29; Bob Withee fighter) are different men. No ABMC plaque or Oshkosh newspaper bio matched.
+<p class="note">Not independently verified beyond the letters. Registry search attempted.</p>
+</div>
+        </div>
+      </article>
+      <article class="person" id="woolson">
+        <h2><a href="post/woolson.html" style="color:inherit;text-decoration:none">Woolson</a> <span class="count">1</span></h2>
+        <p class="list-name">Mentioned in letters as: Woolson</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Training pilot Austin still had to ride for as co-pilot because Woolson was behind on flying time.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">Not independently verified beyond the letters.</div>
+        </div>
+      </article>
+      <article class="person" id="john-d-wynne">
+        <h2><a href="post/john-d-wynne.html" style="color:inherit;text-decoration:none">John D. Wynne</a> <span class="count">2</span></h2>
+        <p class="list-name">Mentioned in letters as: John D. Wynne</p>
+        <div class="from-letters">
+          <h3>In the letters</h3>
+          <p>Colonel Wynne, director of training; Austin told his family the class book would show the officers’ pictures.</p>
+        </div>
+        <div class="researched">
+          <h3>Researched note</h3>
+          <div class="res-body">
+<ul class="plaque-fields">
+<li><strong>Name:</strong> John D. Wynne</li>
+<li><strong>Branch of Service:</strong> U.S. Army Air Forces / Air Corps</li>
+<li><strong>Activity During WWII:</strong> Director of Training (signed training memo as Lt. Col., Air Corps); Austin later called him Colonel Wynne at the Texas advanced field and said the class book would show officers’ pictures.</li>
+</ul>
+<p>The letters collection includes an official training memo block: “JOHN D. WYNNE, Lt. Col., Air Corps, Director of Training.” A later <em>Army, Navy, Air Force Journal</em> note (1960) reports Col. John D. Wynne assigned as Director of Training, Operations Division, Twelfth Air Force—consistent with a career training officer of the same name. Full wartime station bio beyond the memo/letters not independently reconstructed here.</p>
+<p class="note">Registry search attempted; no ABMC plaque located.</p>
+</div>
+        </div>
+      </article>
+      <p class="footnote">
+        Hap Arnold, MacArthur, and similar public commanders appear in the letters only in passing
+        and are omitted here in favor of men Austin trained, flew, or corresponded with as fellow servicemen.
+        Research prefers ABMC WWII Registry plaques and similar verified sources when found;
+        otherwise entries stay letter-only.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 13 — Somewhere in Cuba</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-12-the-nineteenth.html">← Chapter 12</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-14-orders-south.html">Chapter 14 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 13</div>
+      <h1>Somewhere in Cuba</h1>
+      <p class="date-range">Great Bend and Batista Field · November–December 1944</p>
+    </header>
+
+    <div class="narrative">
+      <p>November brought frost, a new jacket, Link and celestial-navigation trainers, and a request that Cherry invent a name for the airplane they did not yet have. The radar man went to the hospital with appendicitis. On the 7th, election day, Austin hoped “the donkeys” would win. He passed another instrument check in the Link that morning.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Great Bend · 10 November 1944</div>Dear Mother &amp; Sister,
+[…] Tomorrow Armistice Day. We are having a big Parade &amp; Ceremonies on the field here. […] Also a Formation B-17s Will fly over in Blank File Formation as Taps is sounded in honor of the ones lost in Battle. It will be a formation with a blank space for one plane left out.
+[…] This morning I saw Army Air Force pictures of the War the World Over. Pictures of Saipan and all those islands &amp; also France &amp; Germany. Pictures of planes fighting in the skies &amp; also Robot bombs &amp; fighters planes shooting them down.
+Love,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — November 1944</span>
+      <p>Franklin Roosevelt won a fourth term on 7 November. “Robot bombs” in the weekly films were the German V-1 flying bombs then falling on England and the port of Antwerp. A missing-man formation — one slot left empty in the flight — was already the Air Forces’ gesture for the dead. Leaves before overseas movement were promised in mid-November. Austin told them he would try to be home at “that special time of the year,” not before the first of December, and maybe after.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>Thanksgiving stacked three dinners: chicken with the squadron on Wednesday night, turkey in the enlisted mess at noon Thursday, turkey again at the officers’ club at seven. A sixteen-hour B-29 cross-country was set for the 25th; the navigator’s father died and the trip slipped. Snow arrived on 4 December. On the 7th the letterhead changed.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">American Red Cross · Somewhere in Cuba · 7 December 1944</div>Dear Folks,
+Just A line or Two Before going to Bed tonite. […] Haven't had much time to look around as yet but looks like a mighty nice place down here.
+Do not write to me at this address. You can keep on sending mail to my old address so I'll have lots when I do get it.
+Love
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — overwater training in Cuba</span>
+      <p>B-29 groups from the Kansas fields used Cuban bases — among them Batista Field near Havana — for long overwater missions that the prairie could not give them: hours out of sight of land, celestial work, the Gulf and the Florida Straits as a stand-in for the Pacific. Censorship kept the field off the page. “Somewhere in Cuba” was as close as the envelope was allowed to come. Mail was to keep going to Great Bend.</p>
+      <p>He had a six-hour pass in Havana, a hired guide, Sloppy Joe’s, and souvenirs he forgot on the way out. The ship left Cuba at 10:00 on the 13th, ate dinner at Galveston at 7:00, and rolled onto the Great Bend ramp at midnight. Fifteen letters were waiting.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>On 19 December they flew fifteen hours without landing, ten states and six hundred miles of ocean, and crossed Memphis a little before nine at night. He had bought a bond for baby John Winn and filled out leave papers for the 28th. A new radar operator joined the crew. In the same packet of papers the War Department’s pamphlet on writing from overseas appeared in the family file — cable addresses, the ten prohibited subjects, the warning that silence was a community obligation.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Great Bend · 21 December 1944</div>Dear Mother and All,
+[…] I had bought a bond to give John Winn for Xmas just before going to Cuba […] So when you do get the bond its' for John Winn's Xmas.
+I'm going to try to get home the 28th but may not make it until the 29th.
+Hope everyone enjoys Christmas. We are going to have some kind of get together (Our crew). We have a new man on it now - A Radar Operator.
+Love to all
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — Christmas 1944</span>
+      <p>While the crew planned a holiday gathering in Kansas, German armies attacked through the Ardennes on 16 December. The Battle of the Bulge would fill the papers Austin read when he reached Cherry. Leyte was still being fought. B-29s from the Marianas were beginning the campaign the 19th Group was training to join. He had been in the Army two years and two months. The next letters, if the leave came through, would be written from home.</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-12-the-nineteenth.html">← Chapter 12</a>
+      <a href="chapter-14-orders-south.html">Chapter 14 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 13 · November–December 1944 · Great Bend and Cuba. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes. Home is the community of Cherry; Route 2, Henning appears only on envelopes.
+    </footer>
+  </article>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 14 — Orders South</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-13-somewhere-in-cuba.html">← Chapter 13</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-15-kearney-staging.html">Chapter 15 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 14</div>
+      <h1>Orders South</h1>
+      <p class="date-range">Great Bend and the Caribbean · January 1945</p>
+    </header>
+
+
+    <div class="narrative">
+      <p>Christmas leave ended. Austin was back at Great Bend by 10 January. Capt. Cook and most of the crew had returned; the East was still under bad weather. He bought bonds with his check and mailed them home, then sent a foot locker after them. Within a few days the letters left Kansas for warmer air — more overwater flying after the December Cuba trip, and this time the route ran through West Palm Beach, Cuba again, and Puerto Rico.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Great Bend · 10 January 1945</div>Hello Mother &amp; all,
+How's everything around home?
+Got back here O.K., and as I predicted everyone else was gone -
+I'll be around a few days tho.
+We didn't have a very good connection on the phone did we? Capt Cook and most of the other fellows got back OK. 2 of our gunners weren't here yesterday but they are probably here now. They had some bad weather in the East, I've gotta go out to the flight line now &amp; see what's going on. Capt. Cook is in charge og all the fellows in our Sqdn. now while we're here. How's John Winn?
+Bye now
+Love,
+Austin
+
+P.S. I got my check after I got back here so I just bought Bonds with it &amp; mailed them home yesterday.</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — Great Bend, January 1945</span>
+      <p>Great Bend Army Air Field in Kansas was still the 19th Bomb Group’s training home. Crews finishing B-29 work there moved next to a staging field and then overseas. Censorship already limited what Austin could say once the airplanes left Kansas. “Do not write me at this address. Use my old one” appears again in mid-January — the same rule he had used from Cuba in December.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>By the 14th he was writing from “another base,” getting up at 3:30 for flying, and enjoying weather warm enough that some of the men swam. A week later Great Bend was snowed under — eight inches and still falling — so the detachment stayed south. Miami Beach in the afternoon; bananas and coconuts on a Puerto Rico porch; lunch once more at an officers’ club in Cuba. Twenty men made Memphis weather and winter clothes a poor bargain.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Florida / Caribbean · 21 January 1945</div>Hello Folks,
+Well I'm still here. The weather is so bad back at Great Bend that we can't fly in there. The snow is 8 in. day &amp; still falling.
+This afternoon we are going to Miami Beach swimming so its kinda a vacation also. Only trouble is everyone is running out of clothes to wear again. (Ha).
+This is my third nite here at this field. On the way down we stopped at West Palm Beach for 2 nites &amp; then to you know where. I was in Cuba again also for a little while I ate lunch at the officers Club there.
+[…] In P.R. we had bananas &amp; coconuts just out the door.
+You could stand on the barracks porch &amp; pick bananas. I have a coconut I'm planning on sending home.
+[…]
+All of us are sitting at the table writing while waiting for our orders.
+Tell all hello
+Love,
+Austin</blockquote>
+
+    <figure class="plane-photo">
+      <img src="https://cdn.jsdelivr.net/gh/papiwinn/ww2-winn@main/manuscript/images/scans-cleaned/InsideRoom.jpg" alt="Airmen around a table in a barracks room; Austin Hunley Winn is the man seated at the left" />
+      <figcaption>
+        Family scan (cleaned): airmen around a table in a barracks room. Austin Hunley Winn is the man seated at the left. Austin’s 21 January 1945 letter says they were sitting at the table writing while they waited for orders.
+      </figcaption>
+    </figure>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — last overwater work before staging</span>
+      <p>Caribbean and Florida fields gave B-29 crews long overwater hours the prairie could not: celestial navigation, hours out of sight of land, and the same Gulf and Florida Straits stand-in for the Pacific used in the December Cuba deployment. Place names stay vague on the page. “You know where,” “P.R.,” and a Cuban officers’ club lunch were as specific as censorship allowed.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>At the end of the month a pilot broke a leg. Austin worked “another deal,” sent two more foot lockers home with shells and leftover gear, and hoped to rejoin Capt. Cook’s crew once they got overseas. The next letters would be written from Kearney, Nebraska — the staging stop on the way to the Pacific.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">West Palm Beach · 30 January 1945</div>Hello Folks,
+Just a note tonite. Have been busy all day. The letter I wrote you the other day! Well just dis-regard it now for I worked out another deal anyway. A fellow had to break his leg so I got to go anyway. I'm hoping to get back on Capt. Cook's crew agter we get over.
+I'm sending 2 more foot lockers home. Guess you'll have some fun looking through them.
+In the small one I have some little sea shell which I hope won't be smelling too bad. […]
+Love to all,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — toward overseas movement</span>
+      <p>By late January 1945 the Marianas — Saipan, Tinian, and Guam — were the main bases for XXI Bomber Command’s B-29 offensive against Japan. Groups that finished combat crew training in the Midwest staged through fields such as Kearney, Nebraska, drew final equipment, and flew west. Austin’s chance to go with the departing package came when another pilot was grounded. Cook’s crew would follow; for a few weeks he would ride ahead of them.</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-13-somewhere-in-cuba.html">← Chapter 13</a>
+      <a href="chapter-15-kearney-staging.html">Chapter 15 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 14 · January 1945 · Great Bend and Caribbean overwater work. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes. Home is the community of Cherry; Route 2, Henning appears only on envelopes.
+    </footer>
+  </article>
+</body>
+</html>

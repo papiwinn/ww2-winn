@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter – Will Winn</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #e8e8e8; padding: 30px 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    a { color: #e94560; }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var m = params.get("m");
+      var hash = window.location.hash || "";
+      var months = [
+        "194301","194302","194303","194304","194305","194306",
+        "194307","194308","194309","194310","194311","194312",
+        "194401","194402","194403","194404","194405","194406",
+        "194407","194408","194409","194410","194411","194412",
+        "194501","194502","194503","194504","194505","194506",
+        "194507","194508","194509","194510"
+      ];
+      if (m && months.indexOf(m) !== -1) {
+        location.replace(m + ".html" + hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <p>Redirecting to the letter page…</p>
+    <p><a href="index.html">← All Letters</a></p>
+  </div>
+</body>
+</html>

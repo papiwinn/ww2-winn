@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 15 — Kearney Staging</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-14-orders-south.html">← Chapter 14</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-16-the-marianas.html">Chapter 16 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 15</div>
+      <h1>Kearney Staging</h1>
+      <p class="date-range">Kearney, Nebraska, and California · early February 1945</p>
+    </header>
+
+
+    <div class="narrative">
+      <p>February opened at Kearney Army Air Field, Nebraska — snow, cold, and the last stateside stop before the Pacific. Austin had left the 93rd squadron briefly for the 28th, then expected to return; for the moment he was acting assistant group operations officer in the same bachelor officers’ quarters as the commanding officer and his staff. Capt. Cook and the crew were there. They talked of naming the airplane Battling Betsy for Cook’s wife Betty. He started a $150 monthly allotment home for bonds and warned Cherry that silence might stretch once he left.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">Kearney, Nebraska · 2 February 1945</div>Dear Mother,
+Another busy day and it's still so cold too. Snow on the ground and still looks like more.
+How has everyone been? I haven't been able to get any mail since I left G.B. I sure hope this mail situation of mine doesn't get too mixed up. You see I was in the 93rd &amp; am now 28th but will be 93rd again soon. I will send you a temporary APO No. soon.
+[…]
+I'm living in the same B.O.Q with the commanding Officer &amp; His staff. I'm the only officer lower than a Major in this building. Of course I have a Majors job. now also tho. I'm Acting Assist. Group Operations Officer until I get back with my crew.
+It was really a streak of luck that I got to come along with these guys. Just as I was about to give up One pilot up here broke his leg so Major Maley the Assist. Operations Officer had to take over this pilot's crew. So as I was right there trying to get across with this group the just made me the Assist. Grp Operat. Officer.
+[…]
+I am taking out an allotment to send home 150 each month and I want you to buy bonds for me as it comes in.
+[…]
+Now don't you be worrying about me. I'll write as often as possible but maybe there will be times that you wont hear for quite a while. But you can understand that.
+Love to all
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — Kearney staging and APO</span>
+      <p>Kearney Army Air Field was a Second Air Force staging base for B-29 groups leaving for the Pacific. Crews drew final equipment, waited out weather, and received temporary overseas addresses. <strong>APO</strong> meant Army Post Office — a numbered overseas mail address routed through a stateside postmaster (here, San Francisco). Until a permanent APO card arrived, families were told to use the temporary number. <strong>AAF</strong> was the Army Air Forces, still part of the War Department Army.</p>
+      <p>His temporary Kearney address listed the 19th Bomb Group care of the base post office. The permanent card would follow from the Marianas.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>On 4 February he gave Cherry the Kearney address to use until the temporary APO came. By Thursday the 8th he was already at a California port of embarkation, writing on American Red Cross stationery from bachelor officers’ quarters, camera sealed, Swiss watch registered, and a thousand dollars’ worth of flying gear issued. He thought he would beat Cook overseas.</p>
+    </div>
+
+    <address class="army">Lt. Austin H. Winn 0-774857
+19th Bomb Group - c/o Base Post Office
+K.A.A.B.
+Kearney, Nebraska.</address>
+
+    <blockquote class="letter"><div class="letter-meta">Port of embarkation, California · 8 February 1945</div>Hello Mother &amp; All,
+Well I'm in a different part of the country today. I'm at a Port of Embarcation in California. Every thing is just fine. I sent my laundry out tonite &amp; will get it back tomorrow. Didn't have any stationery with me so I picked up this Res Cross stationery at the B.O.Q. Hdqs.
+Hope all is fine around home. This adress will be my temporary APO#. You can use that now until I send you a later change of address. When you get my last &amp; permanent A.P.O.# with a card it entitles you to send one package to me. Don't know of anything I'll need tho. After that the only thing you can send will be something I write &amp; ask for.
+[…]
+I have my camera  with me but have to have it sealed up until I get across. Also this wrist watch has Swiss Movement &amp; I have to register that also so I can bring it back when we come into the states again.
+[…]
+The way things are going now I'm going to beat Cook &amp; the others overseas.
+Well solong for now
+Love to all
+Austin
+
+Lt. Austin H. Winn, 0.774857
+19th Bomb Group
+APO# 18179-CZ-3
+c/o Post Master
+San Francisco, Calif.</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — departure for the Pacific</span>
+      <p>From California embarkation points, B-29 crews and ferry flights crossed the Pacific by stages — often through Hawaii — toward the Marianas. Censorship sealed cameras until arrival. Package mail to a permanent APO was limited; after the first authorized parcel, families could send only what the soldier specifically requested. Austin’s temporary APO still routed through the San Francisco postmaster. Within a week he would write from “Somewhere in the Marianas.”</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-14-orders-south.html">← Chapter 14</a>
+      <a href="chapter-16-the-marianas.html">Chapter 16 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 15 · early February 1945 · Kearney staging and California embarkation. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes.
+    </footer>
+  </article>
+</body>
+</html>

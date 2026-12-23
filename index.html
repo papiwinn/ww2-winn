@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Austin Hunley Winn – WW2 Letters and Manuscript</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        font-family: system-ui, -apple-system, sans-serif;
+        color: white;
+        text-align: center;
+      }
+      .container {
+        max-width: 600px;
+        padding: 40px;
+      }
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .welcome {
+        font-size: 1.3rem;
+        margin-bottom: 36px;
+        color: #e94560;
+        font-weight: 500;
+      }
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+      }
+      .button {
+        display: inline-block;
+        padding: 14px 32px;
+        background: #e94560;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: background 0.3s, transform 0.2s;
+        min-width: 220px;
+      }
+      .button:hover {
+        background: #ff6b6b;
+        transform: translateY(-2px);
+      }
+      .button.secondary {
+        background: transparent;
+        border: 2px solid #e94560;
+      }
+      .button.secondary:hover {
+        background: rgba(233, 69, 96, 0.15);
+      }
+      .family-link {
+        margin-top: 40px;
+        font-size: 0.95rem;
+      }
+      .family-link a {
+        color: #e94560;
+        text-decoration: none;
+      }
+      .family-link a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Austin Hunley Winn</h1>
+      <div class="welcome">World War II letters and manuscript</div>
+      <div class="buttons">
+        <a href="letters/" class="button secondary">Dad&#x27;s WW2 Letters</a>
+        <a href="manuscript/" class="button secondary">Draft Manuscript</a>
+        <a href="letters/those-who-served.html" class="button secondary">Those Who Served with Dad</a>
+      </div>
+      <p class="family-link"><a href="https://willwinn.xyz/">Family site: willwinn.xyz</a></p>
+    </div>
+  </body>
+</html>

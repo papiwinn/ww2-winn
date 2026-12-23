@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Austin H. Winn — Letters, 1943–1945</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+
+    .corrections-block {
+      margin: 0 0 1.8rem;
+      text-align: center;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    a.corrections-btn {
+      display: inline-block;
+      min-width: 220px;
+      padding: 12px 18px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    a.corrections-btn:hover { filter: brightness(1.08); }
+    .corrections-caption {
+      margin: .55rem 0 0;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="../">← Home</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">The wartime letters of</div>
+      <h1>Austin H. Winn</h1>
+      <p class="date-range">Cherry, Lauderdale County, Tennessee · 1943–1945</p>
+    </header>
+    <p class="key">
+      Austin’s own words stay in the boxed letters, spelled as he wrote them.
+      All added explanation is in green notes labeled <strong>Historical note</strong>.
+      Home is the community of <strong>Cherry</strong>. Route 2, Henning is only the rural mail route on the envelopes.
+    </p>
+        <div class="corrections-block">
+      <a class="corrections-btn" href="../corrections/">Submit a Correction</a>
+      <p class="corrections-caption">Enter corrections here</p>
+    </div>
+    <h2>Chapters</h2>
+    <ul class="index-list">
+      <li>
+        <a href="chapter-01-leaving-home.html">
+          <span class="num">Chapter 1</span>
+          <span class="title">Leaving Home</span>
+          <span class="when">January–March 1943 · train south, Miami Beach, emergency leave, orders to Oshkosh</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-02-college-in-a-dairy-town.html">
+          <span class="num">Chapter 2</span>
+          <span class="title">College in a Dairy Town</span>
+          <span class="when">April–June 1943 · 96th College Training Detachment, Oshkosh, first hours in the air</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-03-classification.html">
+          <span class="num">Chapter 3</span>
+          <span class="title">Classification</span>
+          <span class="when">July–September 1943 · troop train west, Santa Ana, classified pilot, preflight</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-04-eagle-field.html">
+          <span class="num">Chapter 4</span>
+          <span class="title">Eagle Field</span>
+          <span class="when">October 1943 · Dos Palos, Ryan PT-22, first solo</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-05-sixty-hours.html">
+          <span class="num">Chapter 5</span>
+          <span class="title">Sixty Hours</span>
+          <span class="when">November 1943 · Eagle Field, check rides, primary graduation</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-06-the-vultee.html">
+          <span class="num">Chapter 6</span>
+          <span class="title">The Vultee</span>
+          <span class="when">December 1943 · War Eagle Field, Lancaster, BT-13 basic</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-07-under-the-hood.html">
+          <span class="num">Chapter 7</span>
+          <span class="title">Under the Hood</span>
+          <span class="when">January 1944 · War Eagle Field, night flying, the Link trainer</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-08-two-engines.html">
+          <span class="num">Chapter 8</span>
+          <span class="title">Two Engines</span>
+          <span class="when">February–April 1944 · Marfa, AT-17, wings and bars</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-09-twenty-tons.html">
+          <span class="num">Chapter 9</span>
+          <span class="title">Twenty Tons</span>
+          <span class="when">May–June 1944 · Roswell, B-17 transition</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-10-the-pool.html">
+          <span class="num">Chapter 10</span>
+          <span class="title">The Pool</span>
+          <span class="when">July 1944 · Lincoln routing pool, Alamogordo crew school</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-11-the-superfortress.html">
+          <span class="num">Chapter 11</span>
+          <span class="title">The Superfortress</span>
+          <span class="when">August 1944 · Alamogordo, B-29 crew training</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-12-the-nineteenth.html">
+          <span class="num">Chapter 12</span>
+          <span class="title">The Nineteenth</span>
+          <span class="when">September–October 1944 · Great Bend, 19th Bomb Group</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-13-somewhere-in-cuba.html">
+          <span class="num">Chapter 13</span>
+          <span class="title">Somewhere in Cuba</span>
+          <span class="when">November–December 1944 · overwater training, leave papers</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="chapter-14-orders-south.html">
+          <span class="num">Chapter 14</span>
+          <span class="title">Orders South</span>
+          <span class="when">January 1945 · Great Bend, Caribbean overwater work, orders toward staging</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-15-kearney-staging.html">
+          <span class="num">Chapter 15</span>
+          <span class="title">Kearney Staging</span>
+          <span class="when">early February 1945 · Kearney, Nebraska, California embarkation</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-16-the-marianas.html">
+          <span class="num">Chapter 16</span>
+          <span class="title">The Marianas</span>
+          <span class="when">mid-February–March 1945 · Guam arrival, early combat missions</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-17-spring-missions.html">
+          <span class="num">Chapter 17</span>
+          <span class="title">Spring Missions</span>
+          <span class="when">April–May 1945 · Iwo emergency field, V-E Day, City of Charlottesville</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-18-guam-north-field.html">
+          <span class="num">Chapter 18</span>
+          <span class="title">Guam North Field</span>
+          <span class="when">June–July 1945 · continued ops, Handwerker–City of Memphis distinction, Air Medal</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-19-wars-end.html">
+          <span class="num">Chapter 19</span>
+          <span class="title">War's End</span>
+          <span class="when">August–September 1945 · atomic-bomb news, surrender, waiting, ATC home</span>
+        </a>
+      </li>
+      <li>
+        <a href="chapter-20-homeward.html">
+          <span class="num">Chapter 20</span>
+          <span class="title">Homeward</span>
+          <span class="when">October 1945 · San Francisco, Camp Chaffee, Tucson note</span>
+        </a>
+      </li>
+    </ul>
+    <hr class="end-rule" />
+    <footer class="colophon">
+      Letter texts follow the family transcriptions at willwinn.xyz.
+      Draft manuscript with historical notes, January 1943–October 1945.
+    </footer>
+  </article>
+</body>
+</html>

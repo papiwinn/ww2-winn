@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 6 — The Vultee</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --paper: #faf7f2;
+      --rule: #d6cfc4;
+      --note-bg: #eef3f0;
+      --note-border: #4a6b5c;
+      --note-label: #3d5a4c;
+      --letter-bg: #fffdf8;
+      --letter-border: #c4b8a4;
+      --accent: #e94560;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e0d4;
+      color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    nav.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.top a:hover { text-decoration: underline; }
+    nav.top .disabled { color: #b0a89c; }
+    header.chapter-open { text-align: center; margin-bottom: 2.2rem; }
+    .chapter-label {
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      margin: .35rem 0 .15rem;
+      letter-spacing: .02em;
+    }
+    .date-range {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .key {
+      font-size: .88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem 0;
+      margin: 0 0 2rem;
+    }
+    .key strong { color: var(--note-label); }
+    h2 { font-size: 1.28rem; margin: 2.4rem 0 .7rem; font-weight: 700; }
+    h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    .narrative p { text-align: justify; hyphens: auto; }
+    blockquote.historical-note {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem 1.2rem;
+      background: var(--note-bg);
+      border-left: 5px solid var(--note-border);
+      color: #24332c;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    blockquote.historical-note .note-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .45rem;
+    }
+    blockquote.historical-note p { margin: 0 0 .65rem; text-align: left; }
+    blockquote.historical-note p:last-child { margin-bottom: 0; }
+    blockquote.historical-note .headline {
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: .01em;
+      margin: .15rem 0 .35rem;
+    }
+    blockquote.letter {
+      margin: 1.2rem 0 1.35rem;
+      padding: 1.15rem 1.25rem 1.05rem;
+      background: var(--letter-bg);
+      border: 1px solid var(--letter-border);
+      white-space: pre-wrap;
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: #2a241c;
+    }
+    .letter-meta {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #7a6d5a;
+      margin-bottom: .55rem;
+    }
+    address.army {
+      font-style: normal;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .95rem;
+      background: #f3eee6;
+      border: 1px dashed #b7aa96;
+      padding: .9rem 1rem;
+      margin: 1rem 0 1.2rem;
+      white-space: pre-wrap;
+    }
+    figure.plane-photo {
+      margin: 1.4rem 0 1.6rem;
+      padding: 0;
+    }
+    figure.plane-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--letter-border);
+      background: #ddd;
+    }
+    figure.plane-photo figcaption {
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: .45rem;
+    }
+    figure.plane-photo figcaption a { color: var(--note-label); }
+    .end-rule {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.4rem 0 1.2rem;
+    }
+    footer.colophon {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    nav.bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2rem;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .95rem;
+    }
+    nav.bottom a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    nav.bottom a:hover { background: #ff6b6b; }
+    nav.bottom span { color: #b0a89c; padding: .55rem 0; }
+    .index-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+    .index-list li { margin: 0 0 .85rem; }
+    .index-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--letter-border);
+      border-left: 5px solid var(--note-border);
+      padding: 1rem 1.15rem;
+    }
+    .index-list a:hover { border-left-color: var(--accent); }
+    .index-list .num {
+      display: block;
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--note-label);
+      margin-bottom: .2rem;
+    }
+    .index-list .title { font-size: 1.2rem; font-weight: 700; }
+    .index-list .when { display: block; font-style: italic; color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 0; background: #fff; }
+      nav.top, nav.bottom { display: none; }
+      blockquote.historical-note, blockquote.letter { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <article class="page">
+    <nav class="top">
+      <a href="chapter-05-sixty-hours.html">← Chapter 5</a>
+      <a href="../">← Home</a>
+      <a href="index.html">All chapters</a>
+      <a href="chapter-07-under-the-hood.html">Chapter 7 →</a>
+    </nav>
+    <header class="chapter-open">
+      <div class="chapter-label">Chapter 6</div>
+      <h1>The Vultee</h1>
+      <p class="date-range">War Eagle Field, Lancaster · December 1943</p>
+    </header>
+
+    <div class="narrative">
+      <p>They cleared the offices at Eagle Field on 5 December, drew class books and logbooks, and put the barracks bags on a truck. The bus rolled at midnight. At 8:30 the next morning they were in a valley with snow on the mountains, being met by upperclassmen who wanted hair cut short again and both feet flat on the floor at forty-five degrees while a man sang the Army Air Corps song from a chair.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">War Eagle Field · 6 December 1943</div>Dear Folks,
+I left Eagle Field at 12:00 last nite &amp; had a long ride on a bus and arrived here at 8:30 this morning without much sleep. Have been really jumping around today. We were met by a bunch of upper class student officers who had a lot of fun with us. Everyone has to get their hair cut real short again. […] Had a nice meal except for having to sit at attention with both feet flat on floor at 45° angle. Several had to stand up in their chairs &amp; sing the Army air corps song etc. All quiet a bit of fun anyway. Kinda an initiation.
+Will close now. I think I will like it fine here.
+Love,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — War Eagle Field and Polaris Flight Academy</span>
+      <p>War Eagle Field sat about five miles from Lancaster, some eighty miles northeast of Los Angeles, in the Antelope Valley. Polaris Flight Academy, a civilian contractor, had opened there in July 1941 to train Royal Air Force and Royal Canadian Air Force cadets. After Pearl Harbor the school took Army Air Forces classes. Basic was the middle third of the pilot pipeline: heavier airplanes, radios, instruments, and a tighter military day than primary. Cadets from King City and Thunderbird Field arrived the same week.</p>
+      <p>Austin’s first letters from the new post still used the familiar greeting. He told Jack the planes were buzzing. He told his mother the floors were waxed hard enough to trip an inspecting officer, that hair could be no longer than an inch and a half, and that until flying started a man double-timed everywhere on the post.</p>
+    </blockquote>
+
+    <figure class="plane-photo">
+      <img src="images/19431205.jpg" alt="War Eagle Field, Lancaster, California, period photograph" />
+      <figcaption>
+        War Eagle Field, Lancaster, California. Period photograph of the place, not of Austin. Source: <a href="https://commons.wikimedia.org/wiki/File:CA_-_War_Eagle_Field.jpg">Wikimedia Commons</a> (United States Army Air Forces; public domain).
+      </figcaption>
+    </figure>
+
+    <address class="army">A/C Austin H. Winn
+Polaris Flight Academy
+War Eagle Field
+Lancaster, California</address>
+
+    <div class="narrative">
+      <p>They issued the cold-weather kit on the 7th: a sheep-lined leather coat, zippered pants, gloves, boots, a light jacket, a cotton flying suit, sweater, sunglasses, and school books. Electric razors were banned after 7:00 a.m. because they interfered with the radios in the airplanes. The papers said the conferences of Stalin, Roosevelt, and Churchill had been a success. Austin figured his 1943 pay at $50 a month for six months and $75 for five — $675 before the deductions for insurance, clothing, and “grass seed.”</p>
+    </div>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — 7 December 1943</span>
+      <p>It was two years to the day after Pearl Harbor. The conferences were Cairo (22–26 November) and Tehran (28 November–1 December), the first time Roosevelt sat with Stalin. Out of Tehran came agreement that a cross-Channel invasion would come in 1944 and that the Soviet Union would enter the war against Japan once Germany was finished. None of that detail was in the barracks yet. What reached War Eagle was the sentence Austin used: the meetings had been a success.</p>
+    </blockquote>
+
+    <blockquote class="letter"><div class="letter-meta">War Eagle Field · 13 December 1943</div>Dear folks,
+I had my first ride in the Vultee today.
+Boy was it a different feeling altogether than
+the Ryan's - you feel like you're in a
+big Cadillac floating around. They are
+so heavy the wind doesn't toss them around,
+just like getting out of a red light V-8 Ford
+into a great big Buick. Think I'll like
+it O.K.
+Only flew around the pattern today
+as an introduction to it. There are so many
+instruments to watch too.
+Love - Austin</blockquote>
+
+    <figure class="plane-photo">
+      <img src="images/19431213.jpg" alt="Vultee BT-13 Valiant basic trainer, U.S. Army Air Forces, period photograph" />
+      <figcaption>
+        Vultee BT-13 Valiant, the basic trainer type flown at War Eagle Field. Period photograph of the aircraft type, not of Austin’s own airplane. Source: <a href="https://commons.wikimedia.org/wiki/File:BT-13_Valiant.jpg">Wikimedia Commons</a> (U.S. Air Force; public domain). Kept alongside the NASM museum photograph below.
+      </figcaption>
+    </figure>
+
+    <figure class="plane-photo">
+      <img src="images/vultee-bt13a-nasm.jpg" alt="Vultee BT-13A Valiant in U.S. Army Air Forces markings, National Air and Space Museum collection" />
+      <figcaption>
+        Vultee BT-13A Valiant. Photograph of the airplane in the National Air and Space Museum collection
+        (inventory A19600288000).
+        Source:
+        <a href="https://airandspace.si.edu/collection-objects/vultee-bt-13a-valiant/nasm_A19600288000">National Air and Space Museum</a>.
+        Rights: usage conditions apply; kept here for family educational use with credit.
+      </figcaption>
+    </figure>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — the Vultee BT-13 Valiant</span>
+      <p>The basic trainer was the Vultee BT-13 Valiant, called the Vultee in every letter Austin wrote that month. It was a two-seat, low-wing monoplane with a 450-horsepower Pratt &amp; Whitney radial, a greenhouse canopy, a radio, and a full instrument panel. Closed cockpit and a heater: no more helmet and goggles in the open air of the Ryan. Cadets said the BT-13 vibrated until fillings hummed. Austin’s comparison was the one that would have made sense at Cherry — out of a Ford and into a Buick.</p>
+      <p>His instructor was Mr. Cattron, “the flying Dutchman.” The other names in the four-ship group were Morey, Munoz, and Weinrich. Ground school now included radio procedure as well as meteorology, navigation, and code. A weekly average below 70 cost open post; below 80 meant night school. The field, he was told, had just turned out its 15,000th combat pilot. An RAF officer was squadron commander.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>On the radio they practiced the call he sent home so the family could hear it:</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">War Eagle Field · 17 December 1943</div>Dear Mother &amp; all,
+[…] We talk from plane to plane &amp; plane to ground at any time we want to. We have special communication procedures to follow - two three nine as: Hello Eagle Tower, this is no 239 Out Local Over They answer "Two Three Nine from Eagle Tower Roger". That means go ahead.
+[…] No I'm not flying the P-39 that you sent a picture of. I may at the next base though. I flew a PT 22 at Eagle &amp; a BT 13 here at War Eagle.
+Love to All,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — reading the airplane codes</span>
+      <p><strong>PT-22</strong> was the Ryan Recruit at Dos Palos: Primary Trainer, model 22. <strong>BT-13</strong> was the Vultee at Lancaster: Basic Trainer, model 13. A <strong>P-39</strong> Airacobra was a fighter, not a trainer; his mother had sent a picture of one. That airplane, if it came at all, would come after advanced. “Roger” on the radio meant the message was received. “Over” meant the other station could talk. Tower calls used the ship’s number, not the man’s name.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>Pecans arrived from home. Christmas dinner at the field was turkey, dressing, giblet gravy, mince pie with brandy sauce, and carols afterward. Edna sent a crash bracelet. He soloed the Vultee first in his group, off a 3,000-foot auxiliary runway. Another cadet scraped a wingtip on takeoff and walked away. The plane was grounded; they drew another and kept flying.</p>
+    </div>
+
+    <blockquote class="letter"><div class="letter-meta">War Eagle Field · 23 December 1943</div>Dear Mother &amp; Sir,
+[…] Boy you should have been here to our Christmas Dinner tonight […] We really had the nicest meal ever &amp; sang Christmas songs afterwards. We are getting passed tomorrow afternoon after finishing flying &amp; ground school. Edna sent me a crash bracelet. Almost every Cadet wears one - a little chain bracelet with a name plate on it.
+[…] I have been flying the plane solo for a day or two. It's a lot more to this one than the little light one. I was the first one of our group to solo here also.
+[…] We have a little dog here in the room with us tonite. His name is "Tailwheel". […] When we first arrived here, he's part of our initiation. The upper class made us salute him every time we saw him &amp; we couldn't touch him either - all that is over now though. We're waiting for the next class to come in
+With Worlds of Love,
+Austin</blockquote>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — Christmas 1943</span>
+      <p>A crash bracelet was a metal identity band worn in case a man went down. Cadets bought them, or girls sent them. The field dogs — Tailwheel, Polaris — belonged to the place the way mascots belong to ships. On Christmas Eve, far from Lancaster, President Roosevelt named General Dwight D. Eisenhower Supreme Allied Commander for the invasion of Europe. Austin spent the next afternoon and night in Los Angeles on a pass, missed Jack, and rode a bus back to Lancaster at 6:30 on the 26th.</p>
+    </blockquote>
+
+    <div class="narrative">
+      <p>Rain on the 29th grounded the Vultees. They would fly Saturday and Sunday if the weather allowed. Next week a cross-country was on the board: War Eagle to Mojave, Inyokern, Helendale, Daggett, and home — more than 250 miles of desert checkpoints. There was talk of a week at an Arizona field. He sent home a stack of Christmas cards and a copy of <em>Bulaero</em>, the magazine of the contract schools. Eddie Cantor was on the radio. The snow on the mountains was melting.</p>
+      <p>The year that had begun on the Dixieland, with a farm boy from Cherry hoping Daddy was feeling all right, ended in a valley north of Los Angeles, a heavier airplane waiting on the line.</p>
+    </div>
+
+    <blockquote class="historical-note">
+      <span class="note-label">Historical note — the year in brief</span>
+      <p>In twelve months Austin had gone from Route 2 mail at Cherry to a Technical School Squadron in a Miami Beach hotel, to a college classroom in Oshkosh, to classification at Santa Ana, to a Ryan at Dos Palos, to a Vultee at Lancaster. He had buried his father, been held over, been classified a pilot, and soloed twice. The war had turned at Stalingrad, in Tunisia, in Sicily, and in Italy. The next letter would be dated 1944.</p>
+    </blockquote>
+
+    <hr class="end-rule" />
+    <nav class="bottom">
+      <a href="chapter-05-sixty-hours.html">← Chapter 5</a>
+      <a href="chapter-07-under-the-hood.html">Chapter 7 →</a>
+    </nav>
+    <footer class="colophon">
+      Chapter 6 · December 1943 · War Eagle Field, Lancaster. Austin’s words are in the boxed letters. Added explanation is in the green Historical notes. Home is the community of Cherry; Route 2, Henning appears only on envelopes.
+    </footer>
+  </article>
+</body>
+</html>
