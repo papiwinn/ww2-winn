@@ -9,7 +9,7 @@ Planned hosting: Cloudflare Pages project `ww2-winn` (https://ww2-winn.pages.dev
 
 | Path | What |
 |------|------|
-| `/` | Landing page: Letters, Manuscript, Those Who Served, link to the family site |
+| `/` | Landing page: Letters, Manuscript, Those Who Served, kept separate from the family site |
 | `letters/` | Letters by month, `people.html`, `those-who-served.html`, `post/` (post-war notes), `archive/` (plain texts), `images/` |
 | `manuscript/` | Chapters 1–20, `man-1.html`, `view.html`, `images/`, and the 13 `images/scans-cleaned/` scans the chapters use |
 | `corrections/` | "Submit a Correction" form and shared `config.js` |
