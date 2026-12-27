@@ -1,7 +1,8 @@
 /**
  * Cloudflare Worker for willwinn (icy-dust-9cb5) AND the standalone WWII site ww2-winn.
- * Proposed update of papiwinn/willwinn photos/upload-worker.js — NOT deployed.
+ * Upload Worker for both sites. Deploy updates before publishing dependent frontend changes.
  *
+ *   POST /bio-photo             → letters/post/pending/<slug>/ (ww2-winn, pending review only)
  *   POST /                      → photo upload → letters/images/
  *   GET|POST /notes             → family album notes → other-photos/notes.json   (willwinn only)
  *   POST /genealogy-portrait    → gallery (+ primary if none) + contributions.json (willwinn only)
@@ -20,12 +21,15 @@
  * become the hero at genealogy/images/{slug}.jpg if none exists. Email notifies William.
  *
  * config.js:
- *   photoEndpoint / albumNotesEndpoint / genealogyPortraitEndpoint / genealogyVitalsEndpoint
+ *   photoEndpoint / albumNotesEndpoint / genealogyPortraitEndpoint / genealogyVitalsEndpoint / bioPhotoEndpoint
  */
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/bio-photo") {
+      return handleBioPhoto(request, env);
+    }
     if (path === "/notes" || path.endsWith("/notes")) {
       return handleAlbumNotes(request, env);
     }
@@ -738,4 +742,261 @@ function utf8ToB64(str) {
     bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   }
   return btoa(bin);
+}
+
+
+// Bio photos: pending review only. This route never changes a bio page or publishes a photo.
+// The repository is public, so contact email addresses are sent only in the notification email.
+const BIO_PEOPLE = {
+  "a-v-winn": "A. V. Winn",
+  "alexander-alexion": "Alexander Alexion",
+  "armstrong": "Armstrong",
+  "beattie": "Beattie",
+  "boly": "Boly",
+  "c-a-rowe": "C. A. Rowe",
+  "caunce": "Caunce",
+  "clifford": "Clifford",
+  "col-roberts": "Col. Roberts",
+  "couell": "Couell",
+  "czajkoski": "Czajkoski",
+  "e-a-cook": "E. A. Cook",
+  "ferdman": "Ferdman",
+  "frank-bonds-s-boy": "Frank Bonds's boy",
+  "g-j-fiegel": "G. J. Fiegel",
+  "george-phillips": "George Phillips",
+  "harvey-kinney": "Harvey Kinney",
+  "ira-cutrell": "Ira Cutrell",
+  "jack-sides": "Jack Sides",
+  "jesse-acombs": "Jesse Acombs",
+  "john-bishop": "John Bishop",
+  "john-d-wynne": "John D. Wynne",
+  "johnny-doganges": "Johnny Doganges",
+  "k-g-smith": "K. G. Smith",
+  "l-e-binder": "L. E. Binder",
+  "leon-l-lowry": "Leon L. Lowry",
+  "lieutenant-finnigan": "Lieutenant Finnigan",
+  "lt-hicks": "Lt. Hicks",
+  "lt-john-handwerker": "Lt. John Handwerker",
+  "lucas": "Lucas",
+  "major-maley": "Major Maley",
+  "mcknight": "McKnight",
+  "meszaros": "Meszaros",
+  "mieler": "Mieler",
+  "morey": "Morey",
+  "mr-albert-hutchinson": "Mr. Albert Hutchinson",
+  "munoz": "Munoz",
+  "p-f-butler": "P. F. Butler",
+  "parry": "Parry",
+  "paul-s-mcbride": "Paul S. McBride",
+  "philly": "Philly",
+  "robert-winn": "Robert Winn",
+  "sgt-dyckl": "Sgt. Dyckl",
+  "sgt-smith": "Sgt. Smith",
+  "t-n-daniels": "T. N. Daniels",
+  "turner": "Turner",
+  "w-e-cutrer": "W. E. Cutrer",
+  "w-f-jones": "W. F. Jones",
+  "wagaman": "Wagaman",
+  "waits-sampson": "Waits Sampson",
+  "warren-d-withee": "Warren D. Withee",
+  "weinrich": "Weinrich",
+  "william-hutchinson": "William Hutchinson",
+  "winzer": "Winzer",
+  "woolson": "Woolson"
+};
+const BIO_MAX_BYTES = 5 * 1024 * 1024;
+
+function bioImageType(b) {
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff)
+    return { ext: ".jpg", type: "image/jpeg" };
+  if (b.length >= 8 && [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => b[i] === v))
+    return { ext: ".png", type: "image/png" };
+  const ascii = (a, z) => String.fromCharCode(...b.subarray(a, z));
+  if (b.length >= 6 && ["GIF87a", "GIF89a"].includes(ascii(0, 6)))
+    return { ext: ".gif", type: "image/gif" };
+  if (b.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP")
+    return { ext: ".webp", type: "image/webp" };
+  return null;
+}
+
+async function handleBioPhoto(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = env.WW2_ORIGINS
+    ? String(env.WW2_ORIGINS).split(",").map((s) => s.trim()).filter(Boolean)
+    : DEFAULT_WW2_ORIGINS;
+  const isAllowed = allowed.includes(origin) || /^https:\/\/[a-z0-9-]+\.ww2-winn\.pages\.dev$/.test(origin);
+  const respond = (obj, status = 200) => {
+    const headers = {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Accept",
+      "Cache-Control": "no-store",
+      "Vary": "Origin",
+    };
+    if (isAllowed) headers["Access-Control-Allow-Origin"] = origin;
+    return new Response(status === 204 ? null : JSON.stringify(obj), { status, headers });
+  };
+
+  if (request.method === "GET") {
+    return respond({ service: "ww2-bio-photo", pending_only: true, configured: !!env.WW2_GITHUB_TOKEN, max_bytes: BIO_MAX_BYTES });
+  }
+  if (!isAllowed) return respond({ error: "This website is not allowed to submit bio photos." }, 403);
+  if (request.method === "OPTIONS") return respond(null, 204);
+  if (request.method !== "POST") return respond({ error: "POST only" }, 405);
+
+  const token = env.WW2_GITHUB_TOKEN;
+  const repo = env.WW2_GITHUB_REPO || "papiwinn/ww2-winn";
+  if (!token) return respond({ error: "Photo submissions are not available right now. Please try again later." }, 503);
+
+  const maxRequest = BIO_MAX_BYTES + 64 * 1024;
+  if (Number(request.headers.get("Content-Length") || 0) > maxRequest)
+    return respond({ error: "File larger than 5 MB." }, 413);
+
+  let form;
+  try {
+    // Bound the request even when Content-Length is absent.
+    if (!request.body) return respond({ error: "Expected multipart form data." }, 400);
+    const reader = request.body.getReader();
+    const parts = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxRequest) {
+        await reader.cancel();
+        return respond({ error: "File larger than 5 MB." }, 413);
+      }
+      parts.push(value);
+    }
+    form = await new Response(new Blob(parts), {
+      headers: { "Content-Type": request.headers.get("Content-Type") || "" },
+    }).formData();
+  } catch {
+    return respond({ error: "Expected multipart form data." }, 400);
+  }
+
+  if (form.get("website")) return respond({ error: "Could not accept this submission." }, 400);
+
+  const field = (key) => {
+    const v = form.get(key);
+    return typeof v === "string" ? v.trim() : "";
+  };
+  const personSlug = field("person_slug");
+  if (!Object.prototype.hasOwnProperty.call(BIO_PEOPLE, personSlug))
+    return respond({ error: "Unknown biography page." }, 400);
+
+  const name = field("name");
+  const relationship = field("relationship");
+  const caption = field("caption");
+  if (!name || !relationship)
+    return respond({ error: "Please enter your name and your relationship to this person." }, 400);
+  if (name.length > 120 || relationship.length > 120 || caption.length > 1000)
+    return respond({ error: "One or more fields are too long." }, 400);
+
+  const file = form.get("attachment");
+  if (!file || typeof file === "string" || !file.size)
+    return respond({ error: "Please choose a photo." }, 400);
+  if (file.size > BIO_MAX_BYTES)
+    return respond({ error: "File larger than 5 MB." }, 413);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const image = bioImageType(bytes);
+  if (!image)
+    return respond({ error: "Please upload a JPEG, PNG, GIF, or WebP image." }, 415);
+
+  const id = crypto.randomUUID();
+  const submittedAt = new Date().toISOString();
+  const stamp = submittedAt.replace(/[^0-9]/g, "").slice(0, 14);
+  const path = "letters/post/pending/" + personSlug + "/" + stamp + "-" + id + image.ext;
+  const metaPath = "letters/post/pending/submissions.jsonl";
+  const htmlUrl = "https://github.com/" + repo + "/blob/main/" + path;
+  const metadata = {
+    id,
+    status: "pending",
+    path,
+    person_slug: personSlug,
+    person_name: BIO_PEOPLE[personSlug],
+    name,
+    relationship,
+    caption,
+    content_type: image.type,
+    size: file.size,
+    submitted_at: submittedAt,
+    html_url: htmlUrl,
+  };
+
+  async function gh(endpoint, method = "GET", body, raw = false) {
+    const res = await fetch("https://api.github.com/repos/" + repo + endpoint, {
+      method,
+      headers: {
+        Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+        Authorization: "Bearer " + token,
+        "User-Agent": "ww2-winn-bio-photo",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+    if (!res.ok) {
+      const err = new Error("GitHub " + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return raw ? await res.text() : await res.json();
+  }
+
+  try {
+    // Save the image and its metadata together in one commit, retrying concurrent updates.
+    const blob = await gh("/git/blobs", "POST", { content: btoa(chunk(bytes)), encoding: "base64" });
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const ref = await gh("/git/ref/heads/main");
+      const head = ref.object.sha;
+      const current = await gh("/git/commits/" + head);
+      let previous = "";
+      try {
+        previous = await gh("/contents/" + metaPath + "?ref=" + head, "GET", null, true);
+      } catch (err) {
+        if (err.status !== 404) throw err;
+      }
+      if (previous && !previous.endsWith("\n")) previous += "\n";
+      const tree = await gh("/git/trees", "POST", {
+        base_tree: current.tree.sha,
+        tree: [
+          { path, mode: "100644", type: "blob", sha: blob.sha },
+          { path: metaPath, mode: "100644", type: "blob", content: previous + JSON.stringify(metadata) + "\n" },
+        ],
+      });
+      const commit = await gh("/git/commits", "POST", {
+        message: "Add pending bio photo for " + personSlug,
+        tree: tree.sha,
+        parents: [head],
+      });
+      try {
+        await gh("/git/refs/heads/main", "PATCH", { sha: commit.sha, force: false });
+        return respond({
+          ok: true,
+          status: "pending",
+          published: false,
+          id,
+          path,
+          html_url: htmlUrl,
+          metadata_url: "https://github.com/" + repo + "/blob/main/" + metaPath,
+        });
+      } catch (err) {
+        // The update may have succeeded even if its response was lost.
+        try {
+          await gh("/contents/" + path + "?ref=main", "GET");
+          return respond({
+            ok: true, status: "pending", published: false, id, path, html_url: htmlUrl,
+            metadata_url: "https://github.com/" + repo + "/blob/main/" + metaPath,
+          });
+        } catch (_) {}
+        if (err.status !== 409 && err.status !== 422) throw err;
+      }
+    }
+    throw new Error("Concurrent updates");
+  } catch (err) {
+    console.error("Bio photo upload failed:", err.message || err);
+    return respond({ error: "Could not save your photo. Please try again later." }, 502);
+  }
 }

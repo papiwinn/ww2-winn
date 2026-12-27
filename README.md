@@ -15,7 +15,7 @@ Planned hosting: Cloudflare Pages project `ww2-winn` (https://ww2-winn.pages.dev
 | `corrections/` | "Submit a Correction" form and shared `config.js` |
 | `stories/` | "Add to the Story" form (linked from the letters pages) |
 | `photos/` | "Add a Photo" form (linked from the letters pages; uploads go to `letters/images/`) |
-| `workers/upload-worker.js` | Proposed update of the upload Worker (not deployed) — see below |
+| `workers/upload-worker.js` | Upload Worker for ww2-winn and willwinn — see below |
 
 `stories/` and `photos/` were copied because the letters index, People and Those Who Served pages link to them
 ("Add to the Story", "Add a Photo"). Without them those buttons would break.
@@ -39,12 +39,16 @@ Changes from the willwinn copies:
   They do not use the Worker and need no change for the new domain. FormSubmit may check the submitting site; if it rejects the new
   origin, re-confirm or allow it in the FormSubmit settings.
 - **Add a Photo** POSTs the file to the Worker `https://icy-dust-9cb5.papiwinn.workers.dev` (`photoEndpoint`).
-  `corrections/config.js` here still points at that same Worker. As deployed today, that Worker commits every upload to
-  `papiwinn/willwinn` `letters/images/`, so a photo sent from the new site would land in willwinn until the Worker is updated.
+  The Worker routes uploads from ww2-winn origins to `papiwinn/ww2-winn` `letters/images/`.
 
-### Worker change still needed (not deployed)
+**Bio photos**: each of the 55 individual pages in `letters/post/` has a form that POSTs to
+`/bio-photo` (`bioPhotoEndpoint`). Photos and metadata are saved only under `letters/post/pending/`,
+and FormSubmit emails William a review link. See [`letters/post/pending/README.md`](letters/post/pending/README.md)
+for approval and rejection steps. Deploy Worker changes before publishing frontend changes that depend on them.
 
-`workers/upload-worker.js` is the willwinn Worker source plus origin-based routing for photo uploads:
+### Worker configuration
+
+`workers/upload-worker.js` is the willwinn Worker source plus origin-based routing for photo uploads and the pending-only bio photo route:
 
 1. Create a fine-grained GitHub PAT with **Contents: Read and write** on `papiwinn/ww2-winn` only, and add it to the
    icy-dust-9cb5 Worker as secret **`WW2_GITHUB_TOKEN`**. (The existing `GITHUB_TOKEN` is scoped to willwinn only.)
@@ -58,5 +62,3 @@ Changes from the willwinn copies:
 5. `/notes`, `/genealogy-portrait` and `/genealogy-vitals` are family-site routes and are unchanged (always willwinn).
 
 Alternative: deploy a separate Worker for ww2-winn with `GITHUB_REPO=papiwinn/ww2-winn` and set `photoEndpoint` here to its URL.
-
-Until step 2, do not invite photo uploads on the new site, or accept that they are committed to willwinn.

@@ -16,6 +16,7 @@
  * Private family album notes (other-photos/):
  *   albumNotesEndpoint → same Worker + "/notes"
  */
+/* Bio photos: bioPhotoEndpoint → pending review only in letters/post/pending/. */
 window.CORRECTIONS_CONFIG = {
   formEndpoint: "",
   web3formsKey: "",
@@ -23,5 +24,6 @@ window.CORRECTIONS_CONFIG = {
   photoEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev",
   albumNotesEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev/notes",
   genealogyPortraitEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev/genealogy-portrait",
-  genealogyVitalsEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev/genealogy-vitals"
+  genealogyVitalsEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev/genealogy-vitals",
+  bioPhotoEndpoint: "https://icy-dust-9cb5.papiwinn.workers.dev/bio-photo"
 };
