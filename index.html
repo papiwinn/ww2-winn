@@ -10,26 +10,86 @@
         min-height: 100vh;
         display: flex;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
         background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        background-attachment: fixed;
         font-family: system-ui, -apple-system, sans-serif;
         color: white;
         text-align: center;
       }
       .container {
-        max-width: 600px;
-        padding: 40px;
+        max-width: 920px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 48px 24px 56px;
+        margin: auto 0;
       }
       h1 {
         font-size: 2.8rem;
-        margin-bottom: 10px;
+        margin: 0 0 10px;
         font-weight: 700;
       }
       .welcome {
         font-size: 1.3rem;
-        margin-bottom: 36px;
+        margin-bottom: 32px;
         color: #e94560;
         font-weight: 500;
+      }
+      .photos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: 20px;
+        margin: 0 0 36px;
+      }
+      .photos figure {
+        margin: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 12px 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+      .photos .frame {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photos img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+      .photos .portrait img {
+        max-height: 440px;
+      }
+      .photos .landscape img {
+        max-height: 440px;
+      }
+      .photos figcaption {
+        margin-top: 10px;
+        font-size: 0.98rem;
+        line-height: 1.4;
+        color: #e6e8f0;
+      }
+      .photos figcaption a {
+        color: #ffb3c1;
+        text-decoration: underline;
+      }
+      .photos figcaption a:visited {
+        color: #93c5fd;
+      }
+      .photos figcaption a:hover,
+      .photos figcaption a:focus {
+        color: #ffe4ea;
       }
       .buttons {
         display: flex;
@@ -60,12 +120,82 @@
       .button.secondary:hover {
         background: rgba(233, 69, 96, 0.15);
       }
+      @media (min-width: 760px) {
+        .photos figure {
+          min-width: 0;
+        }
+        .photos .portrait {
+          flex: 0 1 290px;
+        }
+        .photos .landscape {
+          flex: 0 1 540px;
+        }
+        .photos .portrait img {
+          max-height: 400px;
+        }
+        .photos .landscape img {
+          max-height: 400px;
+        }
+      }
+      @media (max-width: 759px) {
+        .container {
+          padding: 32px 16px 40px;
+        }
+        h1 {
+          font-size: 2.2rem;
+        }
+        .photos {
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+        .photos figure {
+          width: 100%;
+          max-width: 420px;
+        }
+        .photos .portrait img {
+          max-height: 520px;
+        }
+        .photos .landscape img {
+          max-height: none;
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="container">
       <h1>Austin Hunley Winn</h1>
       <div class="welcome">World War II letters and manuscript</div>
+      <div class="photos">
+        <figure class="portrait">
+          <div class="frame">
+            <img
+              src="images/austin-1943.jpg"
+              width="1713"
+              height="2489"
+              alt="Austin Hunley Winn in uniform and service cap, 1943"
+            />
+          </div>
+          <figcaption>Austin Hunley Winn, 1943</figcaption>
+        </figure>
+        <figure class="landscape">
+          <div class="frame">
+            <a href="manuscript/chapter-18-guam-north-field.html">
+              <img
+                src="manuscript/images/scans-cleaned/Dad-and-Crew.jpg"
+                width="3000"
+                height="2346"
+                alt="Austin Hunley Winn with his crew in front of a bomber; red ink labels the standing man on the far right Austin Winn"
+              />
+            </a>
+          </div>
+          <figcaption>
+            Austin with his crew in front of a bomber.
+            <a href="manuscript/chapter-18-guam-north-field.html">Chapter 18</a>
+          </figcaption>
+        </figure>
+      </div>
       <div class="buttons">
         <a href="letters/" class="button secondary">Dad&#x27;s WW2 Letters</a>
         <a href="manuscript/" class="button secondary">Draft Manuscript</a>
