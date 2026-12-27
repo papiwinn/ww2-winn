@@ -111,7 +111,7 @@
         font-size: 0.95rem;
       }
       .from-letters .letter-links p + p { margin-top: 4px; }
-      .from-letters .letter-links a, .from-letters .letter-links a:visited {
+      .from-letters .letter-links a {
         color: #ffb3c1;
         text-decoration: underline;
         text-underline-offset: 2px;
@@ -121,6 +121,22 @@
         color: rgba(255,255,255,0.7);
         font-weight: 600;
         margin-right: 4px;
+      }
+      /* Content links in the "In the letters" and researched cards (e.g. "manuscript chapter 18",
+         and external source links) had browser-default blue (#0000EE) or the darker accent red,
+         both hard to read on the navy cards. Light pink matches the letter-date links;
+         visited stays a light sky blue so it never turns dark purple. Scoped to these cards. */
+      .from-letters a, .researched a, .researched a.ext {
+        color: #ffb3c1;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .from-letters a:visited, .researched a:visited, .researched a.ext:visited {
+        color: #93c5fd;
+      }
+      .from-letters a:hover, .researched a:hover, .researched a.ext:hover {
+        color: #ffe4ea;
+        text-decoration: underline;
       }
   </style>
 </head>
